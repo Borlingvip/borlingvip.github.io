@@ -407,3 +407,197 @@ body {
     border-radius: 10px !important;
   }
 }
+
+/* ============================================================
+   补充段 v17 —— 补齐 4 处遗漏（按线上实测值逐条校正）
+   ============================================================ */
+
+/* ---------- ① 侧栏 / 导航内的标签云 ----------
+   主题原规则：#aside-content .card-tag-cloud a（透明、无边框、padding 0 4px）
+              .console-card.tags .card-tag-cloud a（灰底 #f7f7f9、8px 圆角、!important 文字色）
+   DOM 实测：标签云在 #aside-content 内、也在 #nav 的下拉面板内，两处都要覆盖。 */
+#aside-content .card-tag-cloud a,
+#nav .card-tag-cloud a,
+#sidebar .card-tag-cloud a {
+  display: inline-block;
+  margin: 4px 4px 4px 0;
+  padding: 2px 9px;
+  background: transparent !important;
+  border: 1px solid var(--lg-edge) !important;
+  border-radius: var(--lg-radius-pill) !important;
+  box-shadow: none !important;
+  color: var(--lg-text-dim) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.5;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+#aside-content .card-tag-cloud a:hover,
+#nav .card-tag-cloud a:hover,
+#sidebar .card-tag-cloud a:hover {
+  background: transparent !important;
+  border-color: var(--lg-text-dim) !important;
+  box-shadow: none !important;
+  color: var(--lg-text) !important;
+}
+
+#aside-content .card-tag-cloud a sup,
+#nav .card-tag-cloud a sup,
+#sidebar .card-tag-cloud a sup {
+  margin-left: 3px;
+  font-size: 0.75em;
+  opacity: 0.55;
+}
+
+/* ---------- ② 首页「频道」标签栏 ----------
+   主题原规则：.catalog-list-item a（30px 高、8px 圆角、加粗、--font-color）
+              .catalog-list-item.select a（蓝底白字，这是"当前栏"）
+   DOM 实测：#categoryBar > #category-bar > #catalog-bar > #catalog-list > .catalog-list-item > a */
+#category-bar > #catalog-bar {
+  box-sizing: border-box;
+  padding: 6px 12px;
+  background: var(--lg-surface) !important;
+  border: 1px solid var(--lg-edge) !important;
+  border-radius: var(--lg-radius-card) !important;
+  box-shadow: var(--lg-shadow) !important;
+}
+
+#catalog-bar > #catalog-list {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+#catalog-bar > #catalog-list::-webkit-scrollbar {
+  display: none;
+}
+
+#catalog-list > .catalog-list-item {
+  flex: 0 0 auto;
+}
+
+#catalog-list > .catalog-list-item > a {
+  height: 26px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  background: transparent !important;
+  border: 1px solid var(--lg-edge) !important;
+  border-radius: var(--lg-radius-pill) !important;
+  box-shadow: none !important;
+  color: var(--lg-text-dim) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 24px;
+  transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#catalog-list > .catalog-list-item > a:hover {
+  border-color: var(--lg-text-dim) !important;
+  color: var(--lg-text) !important;
+}
+
+/* 当前所在频道：主题用 .select，这里连同其他可能写法一起兜住 */
+#catalog-list > .catalog-list-item.select > a,
+#catalog-list > .catalog-list-item.selected > a,
+#catalog-list > .catalog-list-item.active > a,
+#catalog-list > .catalog-list-item > a.current {
+  background: var(--lg-surface) !important;
+  border-color: var(--lg-edge) !important;
+  box-shadow: var(--lg-shadow) !important;
+  color: var(--lg-text) !important;
+  font-weight: 600 !important;
+}
+
+/* ---------- ③ 分页页码 ----------
+   主题原规则：#pagination .page-number.current（蓝底白字）；页码本体在首页/归档页都裸着。
+   实测 DOM：#pagination > .pagination > span.page-number.current / a.page-number */
+#pagination .pagination .page-number {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  margin: 0 4px;
+  padding: 0 8px;
+  background: transparent !important;
+  border: 1px solid var(--lg-edge) !important;
+  border-radius: var(--lg-radius-sm) !important;
+  box-shadow: none !important;
+  color: var(--lg-text-dim) !important;
+  font-size: 13px;
+  line-height: 1;
+  transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#pagination .pagination a.page-number:hover {
+  border-color: var(--lg-text-dim) !important;
+  color: var(--lg-text) !important;
+}
+
+#pagination .pagination .page-number.current {
+  background: var(--lg-surface) !important;
+  border-color: var(--lg-edge) !important;
+  box-shadow: var(--lg-shadow) !important;
+  color: var(--lg-text) !important;
+  font-weight: 600;
+}
+
+/* 跳页输入框跟按钮同高，别让它单独变成一个矮块 */
+#pagination .pagination .toPageGroup input {
+  height: 30px;
+  border: 1px solid var(--lg-edge) !important;
+  border-radius: var(--lg-radius-sm) !important;
+  background: var(--lg-surface) !important;
+  color: var(--lg-text) !important;
+}
+
+/* ---------- ④ 搜索弹层 ----------
+   实测：站内搜索是右侧菜单里的 #menu-search，点开后才生成弹层，
+   未登录无头浏览器点不出真实结构 —— 这里只做保守兜底，不写定位和尺寸。 */
+.search-dialog,
+.search-modal,
+.search-container,
+.local-search-box,
+#local-search-input,
+input[type="search"],
+#menu-search .search-input {
+  background: var(--lg-surface) !important;
+  border: 1px solid var(--lg-edge) !important;
+  border-radius: var(--lg-radius-card) !important;
+  color: var(--lg-text) !important;
+  box-shadow: var(--lg-shadow) !important;
+}
+
+@media (max-width: 768px) {
+  /* 手机端频道栏：保持胶囊但收一点内边距，免得只有两个栏目时显得空旷 */
+  #category-bar > #catalog-bar {
+    padding: 5px 8px;
+    border-radius: 10px !important;
+  }
+
+  #catalog-list > .catalog-list-item > a {
+    font-size: 12px !important;
+    padding: 0 8px;
+  }
+}
+
+/* 分页「上/下页」与页码同高（原来 40px vs 32px，边缘对不齐） */
+#pagination .pagination .extend.next,
+#pagination .pagination .extend.prev {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 10px;
+  margin: 0 4px;
+  border-radius: var(--lg-radius-sm) !important;
+}
