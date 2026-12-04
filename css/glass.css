@@ -1,0 +1,442 @@
+/* Borling · Glacier Ink
+   One optical layer above a solid, ink-and-paper reading surface.
+   Keep the theme's 60px nav rail, layout, and scroll-state classes intact. */
+:root {
+  --glass-canvas: #edf2fa;
+  --glass-surface: #fff;
+  --glass-raised: #f5f7ff;
+  --glass-line: #d4deee;
+  --glass-control-line: #7886a3;
+  --glass-ink: #162440;
+  --glass-muted: #425271;
+  --glass-active: #294db1;
+  --glass-on-active: #fff;
+  --glass-focus: #3458c3;
+  --glass-paper-shadow: 0 6px 20px -16px #293e7061;
+  --glass-dock-base: #f7faff;
+  --glass-dock-filtered: rgb(245 250 255 / .72);
+  --glass-dock-edge: #7992bd96;
+  --glass-dock-glint: #fff;
+  --glass-dock-color: #b9dcff8c;
+  --glass-dock-low: #6986b23d;
+  --glass-dock-shadow: 0 8px 22px -13px #324d8b80, 0 2px 5px #284b7e14;
+  --glass-cover: linear-gradient(148deg, #e8f0ff, #d5e3f5 55%, #ede8fc);
+  --glass-plume: #d4e5ff;
+}
+
+:root[data-theme="dark"] {
+  --glass-canvas: #101623;
+  --glass-surface: #202a3b;
+  --glass-raised: #29354e;
+  --glass-line: #33415d;
+  --glass-control-line: #7987a7;
+  --glass-ink: #f0f4ff;
+  --glass-muted: #cbd7ef;
+  --glass-active: #adc6ff;
+  --glass-on-active: #101d39;
+  --glass-focus: #c1d6ff;
+  --glass-paper-shadow: 0 8px 22px -15px #030713c9;
+  --glass-dock-base: #1a2438;
+  --glass-dock-filtered: rgb(21 31 53 / .79);
+  --glass-dock-edge: #8baafa85;
+  --glass-dock-glint: #cfdefbad;
+  --glass-dock-color: #91bbff4f;
+  --glass-dock-low: #040914ac;
+  --glass-dock-shadow: 0 10px 24px -10px #030a1de6, 0 2px 5px #04091166;
+  --glass-cover: linear-gradient(148deg, #2a3e60, #1e2b45 55%, #34304c);
+  --glass-plume: #1a273d;
+}
+
+/* The optical capsule is a non-interactive layer, not the control group itself.
+   Paint it underneath the existing links without clipping their dropdowns. */
+#page-header:is(:not(.nav-fixed), .nav-fixed.nav-visible) #nav {
+  background: transparent;
+  box-shadow: none;
+}
+
+#nav > #nav-group {
+  isolation: isolate;
+}
+
+#nav > #nav-group::before {
+  position: absolute;
+  z-index: -1;
+  inset: 6px -7px;
+  content: "";
+  pointer-events: none;
+  border: 1px solid var(--glass-dock-edge);
+  border-radius: 999px;
+  background-color: var(--glass-dock-base);
+  background-image:
+    radial-gradient(ellipse 78% 54% at 18% 0%, var(--glass-dock-color), transparent 75%),
+    linear-gradient(110deg, transparent 64%, var(--glass-dock-color) 112%);
+  box-shadow:
+    inset 0 1px 0 var(--glass-dock-glint),
+    inset 0 -2px 3px var(--glass-dock-low),
+    var(--glass-dock-shadow);
+}
+
+@media (min-width: 901px) {
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    #nav > #nav-group::before {
+      background-color: var(--glass-dock-filtered);
+      -webkit-backdrop-filter: blur(15px) saturate(145%);
+      backdrop-filter: blur(15px) saturate(145%);
+    }
+  }
+}
+
+#page-header #nav > #nav-group :is(#site-name, #page-name, .back-home-button,
+  .menus_item > a.site-page, #nav-right > .nav-button > a, #toggle-menu, #nav-search) {
+  color: var(--glass-ink);
+  text-shadow: none;
+}
+
+#page-header #nav > #nav-group :is(#site-name, #page-name, .back-home-button,
+  .menus_item > a.site-page, #nav-right > .nav-button > a, #toggle-menu, #nav-search):is(:hover, :focus-visible) {
+  color: var(--glass-on-active);
+  background-color: var(--glass-active);
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+#nav #nav-right > label.widget i {
+  background-color: var(--glass-ink);
+}
+
+/* Give the fixed controls a local glyph, even when the icon CDN is unavailable. */
+#nav #nav-right .anzhiyu-icon-dice {
+  --glass-icon-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='4' fill='none' stroke='black' stroke-width='2'/%3E%3Cpath d='M8 8h.01M12 12h.01M16 16h.01' stroke='black' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+#nav #nav-right .anzhiyu-icon-bars {
+  --glass-icon-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16M4 12h16M4 19h16' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+#nav #nav-right .anzhiyu-icon-arrow-up {
+  --glass-icon-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l7-7 7 7M12 5v14' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+#nav #nav-right a.darkmode_switchbutton .anzhiyu-icon-moon {
+  --glass-icon-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.9 13.05A9 9 0 0 1 10.95 3.1a9 9 0 1 0 9.95 9.95Z' fill='none' stroke='black' stroke-width='2.1' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+#nav #nav-right :is(.nav-button > a, #toggle-menu > a) > :is(.anzhiyu-icon-dice, .anzhiyu-icon-bars, .anzhiyu-icon-arrow-up)::before,
+#nav #nav-right a.darkmode_switchbutton > .anzhiyu-icon-moon::before {
+  content: "";
+  display: block;
+  inline-size: 1em;
+  block-size: 1em;
+  background-color: currentColor;
+  -webkit-mask: var(--glass-icon-mask) center / contain no-repeat;
+  mask: var(--glass-icon-mask) center / contain no-repeat;
+}
+
+:root[data-theme="dark"] #page-header #nav #nav-right :is(.nav-button > a, #toggle-menu > a) {
+  color: var(--glass-muted);
+}
+
+:root[data-theme="dark"] #page-header #nav #nav-right :is(.nav-button > a, #toggle-menu > a):is(:hover, :focus-visible),
+:root[data-theme="dark"] #page-header #nav #nav-right #nav-totop > a {
+  color: var(--glass-on-active);
+  background-color: var(--glass-active);
+  border-radius: 999px;
+}
+
+/* The theme uses an !important mobile icon color; let each button own its state. */
+:root[data-theme="dark"] #page-header #nav #nav-right :is(.nav-button > a, #toggle-menu > a) > i {
+  color: inherit !important;
+}
+
+:root[data-theme="dark"] #nav #nav-totop > a #percent {
+  color: inherit;
+}
+
+:root[data-theme="dark"] #nav #console .button-group .console-btn-item > a.darkmode_switchbutton {
+  color: var(--glass-muted);
+  background-color: var(--glass-raised);
+}
+
+:root[data-theme="dark"] #nav #console .button-group .console-btn-item > a.darkmode_switchbutton:is(:hover, :focus-visible) {
+  color: var(--glass-on-active);
+  background-color: var(--glass-active);
+}
+
+@media (max-width: 900px) {
+  #nav > #nav-group::before {
+    inset-block: 7px;
+    background-image: linear-gradient(166deg, var(--glass-dock-color), transparent 52%);
+  }
+}
+
+/* An opaque canvas and a restrained blue cast below the top edge. */
+body:not(.read-mode) #web_bg {
+  background-color: var(--glass-canvas);
+  background-image: radial-gradient(ellipse 75% 48% at 44% 0, var(--glass-plume), transparent 100%);
+  background-repeat: no-repeat;
+}
+
+/* Existing lead modules, with opaque color instead of widening the blur. */
+#home_top #random-banner {
+  color: var(--glass-ink);
+  background-color: var(--glass-surface);
+  background-image:
+    radial-gradient(ellipse at 104% 0%, var(--glass-plume), transparent 66%),
+    linear-gradient(155deg, transparent 61%, var(--glass-raised));
+  border-color: var(--glass-line);
+  border-radius: 20px;
+  box-shadow: var(--glass-paper-shadow);
+}
+
+#home_top #random-banner:is(:hover, :focus-within) {
+  border-color: var(--glass-focus);
+  box-shadow: var(--glass-paper-shadow);
+}
+
+#home_top #random-banner #random-hover {
+  color: var(--glass-on-active);
+  background-color: var(--glass-active);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+#home_top .categoryItem a.categoryButton {
+  --glass-promo-light: #245084;
+  --glass-promo-dark: #192f57;
+  color: #fff;
+  background: linear-gradient(125deg, var(--glass-promo-light), var(--glass-promo-dark));
+  border-radius: 15px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .24), var(--glass-paper-shadow);
+}
+
+#home_top .categoryItem a.categoryButton.green {
+  --glass-promo-light: #205757;
+  --glass-promo-dark: #162f45;
+}
+
+#home_top .categoryItem a.categoryButton.red {
+  --glass-promo-light: #54447c;
+  --glass-promo-dark: #2f2b56;
+}
+
+#page-header.post-bg {
+  --anzhiyu-bar-background: #1e2f52;
+  background-color: #1e2f52;
+  background-image: radial-gradient(ellipse at 79% 3%, #425e92, transparent 68%),
+    linear-gradient(142deg, #172843, #213455 58%, #303051);
+}
+
+#page-header.post-bg #post-info :is(.post-title, .post-meta, .post-meta a) {
+  color: #f7f9ff;
+  text-shadow: 0 1px 9px #111d36;
+}
+
+#page-header #post-info .post-meta-original {
+  color: #fff;
+  background-color: #23365e;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px #aabbdf;
+  text-shadow: none;
+}
+
+/* Paper cards and the homepage bulletin shell share an opaque surface. */
+#blog-container > #bbTimeList,
+#content-inner #recent-posts > .recent-post-item,
+#aside-content > .card-widget:not(.anzhiyu-right-widget),
+body:not(.read-mode) #content-inner > #post {
+  background-color: var(--glass-surface);
+  border-color: var(--glass-line);
+  border-radius: 18px;
+  box-shadow: var(--glass-paper-shadow);
+}
+
+/* Override the base theme's important dark background on the shell only. */
+:root[data-theme="dark"] #blog-container > #bbTimeList {
+  background-color: var(--glass-surface) !important;
+}
+
+#content-inner #recent-posts > .recent-post-item,
+#aside-content > .card-widget:not(.anzhiyu-right-widget),
+body:not(.read-mode) #content-inner > #post {
+  color: var(--glass-ink);
+}
+
+#recent-posts > .recent-post-item :is(.post_cover, .post_cover a) {
+  background-color: var(--glass-raised);
+  background-image: var(--glass-cover);
+}
+
+#recent-posts > .recent-post-item .article-title {
+  color: var(--glass-ink);
+}
+
+#recent-posts > .recent-post-item > .recent-post-info > :is(.article-meta-wrap, .content),
+#recent-posts > .recent-post-item > .recent-post-info > .article-meta-wrap a:not(:hover) {
+  color: var(--glass-muted);
+}
+
+#recent-posts > .recent-post-item .article-title:is(:hover, :focus-visible) {
+  color: var(--glass-active);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #blog-container > #bbTimeList:hover,
+  #content-inner #recent-posts > .recent-post-item:hover {
+    border-color: var(--glass-focus);
+    box-shadow: var(--glass-paper-shadow);
+  }
+}
+
+body:not(.read-mode) #content-inner > #post #article-container :is(h1, h2, h3, h4, h5, h6):not(#CrawlerTitle) {
+  color: var(--glass-ink);
+}
+
+#post #article-container :is(h1, h2, h3, h4, h5, h6)[id] {
+  scroll-margin-top: 76px;
+}
+
+/* Small controls have their own higher contrast edge (not the decorative card edge). */
+#aside-content .card-tag-cloud a,
+#nav .console-card.tags .card-tag-cloud a,
+#sidebar .card-tag-cloud a {
+  color: var(--glass-muted);
+  background: var(--glass-raised);
+  border: 1px solid var(--glass-control-line);
+  border-radius: 999px;
+  padding-inline: .62em;
+}
+
+#aside-content .card-tag-cloud a sup,
+#nav .console-card.tags .card-tag-cloud a sup,
+#sidebar .card-tag-cloud a sup {
+  opacity: 1;
+}
+
+/* The base theme pins hover text to white with !important. */
+#aside-content .card-tag-cloud a:hover {
+  color: var(--glass-on-active) !important;
+}
+
+#categoryBar > #category-bar.category-bar {
+  background: var(--glass-surface);
+  border-color: var(--glass-line);
+  border-radius: 15px;
+  box-shadow: var(--glass-paper-shadow);
+}
+
+#catalog-list {
+  min-inline-size: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+#catalog-list .catalog-list-item,
+#catalog-list .catalog-list-item > a {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+#catalog-list .catalog-list-item > a {
+  color: var(--glass-muted);
+  border-radius: 999px;
+}
+
+#categoryBar #category-bar-next {
+  color: var(--glass-ink);
+}
+
+#pagination .pagination .page-number,
+#pagination .pagination .extend:is(.prev, .next),
+#pagination .pagination #toPageText {
+  color: var(--glass-muted);
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-control-line);
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+#pagination .pagination #toPageText:focus {
+  border-color: var(--glass-focus);
+}
+
+#pagination .pagination #toPageButton {
+  background: var(--glass-active);
+  color: var(--glass-on-active);
+}
+
+#aside-content #card-toc .toc-content .toc-link {
+  color: var(--glass-muted);
+  border-radius: 10px;
+}
+
+/* One state palette, including authored class states and keyboard states. */
+#aside-content .card-tag-cloud a:is(:hover, :focus-visible),
+#nav .console-card.tags .card-tag-cloud a:is(:hover, :focus-visible),
+#sidebar .card-tag-cloud a:is(:hover, :focus-visible),
+#catalog-list .catalog-list-item:is(.select, .selected) > a,
+#catalog-list .catalog-list-item > a:is(:hover, :focus-visible, [aria-current="page"]),
+#body-wrap:has(#home_top) #catalog-list .catalog-list-item:first-child > a[href="/"],
+#pagination .pagination :is(.page-number.current, a.page-number:hover, .extend:is(.prev, .next):hover, a:focus-visible),
+#aside-content #card-toc .toc-content .toc-link:is(.active, :hover, :focus-visible) {
+  color: var(--glass-on-active);
+  background: var(--glass-active);
+  border-color: var(--glass-active);
+  box-shadow: none;
+}
+
+:is(#nav-group, #body-wrap, #footer) :is(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--glass-focus);
+  outline-offset: 2px;
+}
+
+/* The footer is part of the page, not a second floating tray. */
+#footer {
+  background: var(--glass-surface);
+  border-top: 1px solid var(--glass-line);
+  color: var(--glass-muted);
+}
+
+#footer > #footer-bar {
+  background: var(--glass-raised);
+  border-top: 1px solid var(--glass-line);
+  color: var(--glass-muted);
+}
+
+#footer :is(#footer-wrap, #footer-bar) a {
+  color: var(--glass-muted);
+}
+
+#footer :is(#footer-wrap, #footer-bar) a:hover {
+  color: var(--glass-active);
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  #categoryBar > #category-bar.category-bar {
+    border-radius: 0;
+    box-shadow: inset 0 -1px var(--glass-line);
+  }
+
+  #blog-container > #bbTimeList,
+  #content-inner #recent-posts > .recent-post-item,
+  #aside-content > .card-widget:not(.anzhiyu-right-widget),
+  body:not(.read-mode) #content-inner > #post {
+    box-shadow: none;
+  }
+
+  body:not(.read-mode) #content-inner > #post {
+    /* Match the theme's narrow layout override, without changing read mode. */
+    background-color: var(--glass-surface) !important;
+    border-radius: 18px 18px 0 0;
+  }
+
+  #pagination .pagination .extend:is(.prev, .next) {
+    border-radius: 13px;
+  }
+}
+
+/* A solid, uncluttered fallback for high contrast modes. */
+@media (forced-colors: active) {
+  #nav > #nav-group::before {
+    background: Canvas;
+    border-color: ButtonText;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
