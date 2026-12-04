@@ -54,6 +54,21 @@
   box-shadow: none;
 }
 
+/* The theme draws a 1px `outline` on the whole nav once it pins. It sits on the
+   outer edge of the 60px rail, so it reads as a stray hairline under the capsule. */
+#page-header.nav-fixed #nav,
+#page-header.post-bg.nav-fixed #nav {
+  outline: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+@media screen and (max-width: 768px) {
+  #page-header.post-bg.nav-fixed #nav {
+    border-bottom: 0 !important;
+  }
+}
+
 #nav > #nav-group {
   isolation: isolate;
 }
@@ -156,6 +171,23 @@
 :root[data-theme="dark"] #nav #console .button-group .console-btn-item > a.darkmode_switchbutton:is(:hover, :focus-visible) {
   color: var(--glass-on-active);
   background-color: var(--glass-active);
+}
+
+/* The theme hides the console toggle below 769px, which strands the icon on phones.
+   Keep it visible and give it the capsule's ink so it matches its neighbours. */
+@media (max-width: 768px) {
+  #nav #nav-right > label.widget {
+    display: block !important;
+    position: relative;
+    width: 1.375rem;
+    height: 1.375rem;
+    margin-left: .5rem;
+    cursor: pointer;
+  }
+
+  #nav #nav-right > label.widget > i {
+    background-color: var(--glass-ink) !important;
+  }
 }
 
 @media (max-width: 900px) {
