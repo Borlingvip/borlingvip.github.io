@@ -441,6 +441,52 @@ body:not(.read-mode) #content-inner > #post #article-container :is(h1, h2, h3, h
   #pagination .pagination .extend:is(.prev, .next) {
     border-radius: 13px;
   }
+
+  /* The right-hand controls are absolutely positioned, so they never push the
+     wordmark aside. Once "返回顶部" expands from 35px to 70px it grows leftwards
+     and lands on top of the site name (56px of overlap at 360px wide). Put the
+     group back into normal flow, let the wordmark shrink, and give the name a
+     real ellipsis — its text lives in a child .title, so clipping alone would
+     cut letters in half instead of showing "…". */
+  #nav #nav-right {
+    position: static !important;
+    right: auto !important;
+    margin-left: auto !important;
+    flex: 0 0 auto !important;
+  }
+
+  #nav #nav-group {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+
+  #nav #blog_name {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+  }
+
+  #nav #site-name {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+    display: flex !important;
+  }
+
+  #nav #site-name .title {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+    display: block !important;
+  }
+
+  /* The inline glyph before the name is decorative; dropping it on phones buys
+     the wordmark a few more characters before it has to truncate. */
+  #nav #site-name .title i {
+    display: none !important;
+  }
 }
 
 /* A solid, uncluttered fallback for high contrast modes. */
