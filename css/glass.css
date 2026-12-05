@@ -475,10 +475,14 @@ body:not(.read-mode) #content-inner > #post #article-container :is(h1, h2, h3, h
     flex: 1 1 auto !important;
   }
 
+  /* #blog_name must stay overflow:visible — the windmill dropdown
+     (.back-menu-list-groups) is an absolutely positioned child of the
+     .back-home-button inside it, and clipping the parent silently ate the panel
+     while the tap handler still fired. The wordmark is clipped by
+     #site-name/.title instead, which is where the ellipsis already lives. */
   #nav #blog_name {
     min-width: 0 !important;
     flex: 1 1 auto !important;
-    overflow: hidden !important;
   }
 
   #nav #site-name {
@@ -501,6 +505,17 @@ body:not(.read-mode) #content-inner > #post #article-container :is(h1, h2, h3, h
      the wordmark a few more characters before it has to truncate. */
   #nav #site-name .title i {
     display: none !important;
+  }
+}
+
+/* Guard: the windmill dropdown is an absolutely positioned child inside
+   #blog_name. Any overflow:hidden on that ancestor crops the whole panel away
+   while the tap handler still runs, so it looks like "the button does nothing".
+   Keep this outside the narrow-screen block so a later write can't reintroduce
+   the clip. */
+@media (max-width: 900px) {
+  #nav #blog_name {
+    overflow: visible !important;
   }
 }
 

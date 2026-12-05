@@ -15,7 +15,7 @@ import stat
 import tempfile
 from urllib.parse import unquote, urlsplit
 
-VERSION = '20261205.1'
+VERSION = '20261206.1'
 CSS_PATH = '/css/glass.css'
 MARKER = 'data-borling-glass'
 TAG = f'<link rel="stylesheet" href="{CSS_PATH}?v={VERSION}" {MARKER}>'
