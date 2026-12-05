@@ -519,6 +519,15 @@ body:not(.read-mode) #content-inner > #post #article-container :is(h1, h2, h3, h
   }
 }
 
+/* The theme hardcodes the dropdown's .back-menu-list to 340px, which spills past
+   a 320–360px screen and clips the right-hand column. Let it shrink to the
+   viewport instead. */
+@media (max-width: 400px) {
+  #nav .back-home-button .back-menu-list {
+    width: calc(100vw - 56px) !important;
+  }
+}
+
 /* A solid, uncluttered fallback for high contrast modes. */
 @media (forced-colors: active) {
   #nav > #nav-group::before {
