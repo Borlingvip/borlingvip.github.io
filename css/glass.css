@@ -425,6 +425,21 @@ body:not(.read-mode) #content-inner > #post #article-container :is(h1, h2, h3, h
     box-shadow: inset 0 -1px var(--glass-line);
   }
 
+  /* 在滚动列表与箭头之间的 16px 间隙左侧画渐隐，不遮住箭头或拦截交互。 */
+  #categoryBar > #category-bar > #catalog-bar > #catalog-list + #category-bar-next {
+    position: relative;
+  }
+
+  #categoryBar > #category-bar > #catalog-bar > #catalog-list + #category-bar-next::after {
+    position: absolute;
+    z-index: 1;
+    inset: -8px calc(100% + 16px) -8px auto;
+    width: 28px;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(to right, transparent, var(--glass-surface));
+  }
+
   #blog-container > #bbTimeList,
   #content-inner #recent-posts > .recent-post-item,
   #aside-content > .card-widget:not(.anzhiyu-right-widget),
@@ -497,4 +512,9 @@ body:not(.read-mode) #content-inner > #post #article-container :is(h1, h2, h3, h
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+}
+
+/* 站内搜索没有后端（search.xml 404），右键菜单只保留可用的百度搜索。 */
+#rightMenu #menu-search {
+  display: none !important;
 }
