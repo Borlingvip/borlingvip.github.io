@@ -736,3 +736,57 @@ body.windmill-nav #nav #blog_name .back-home-button:active {
     max-height: 72vh;
   }
 }
+
+/* 首页分类频道条独占一行、铺满整行，侧栏与文章列从下一行开始。
+   仅作用于带 .p16-cross 的首页分页（index.html、page/2~4）。
+   注意：分类条成为 .layout 的直接子元素后，会命中主题的
+   `.layout > div:first-child:not(.recent-posts)`（padding 2rem 2.5rem、
+   卡片阴影），必须显式清掉，否则条会从 50px 被撑到 116px。
+   清样式不分屏宽，避免 1200px 及以下出现同一条被撑高的现象。 */
+#content-inner.layout.p16-cross > #categoryBar {
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  animation: none;
+}
+
+@media screen and (min-width: 1201px) {
+  #content-inner.layout.p16-cross {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  #content-inner.layout.p16-cross > #categoryBar {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    height: 50px;
+    margin: 0 0 18px;
+  }
+
+  #content-inner.layout.p16-cross > #categoryBar > #category-bar {
+    width: 100%;
+    margin: 0;
+  }
+
+  #content-inner.layout.p16-cross > #recent-posts {
+    flex: 0 0 auto;
+    width: calc(100% - 344px);
+    min-width: 0;
+  }
+
+  #content-inner.layout.p16-cross > #aside-content {
+    flex: 0 0 300px;
+    width: 300px;
+    margin-left: auto;
+  }
+
+  /* 侧栏被收起时，文章列占满整行 */
+  #content-inner.layout.p16-cross.hide-aside > #recent-posts {
+    width: 100%;
+  }
+}
+
