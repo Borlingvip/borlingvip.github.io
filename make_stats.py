@@ -99,6 +99,18 @@ BODY = f'''
     </div>
 
     <div class="ds-card ds-block">
+      <div class="ds-h">访客</div>
+      <div class="ds-grid ds-grid-3 ds-visit">
+        <div class="ds-card"><div class="ds-num ds-bsz" id="busuanzi_value_site_uv">—</div><div class="ds-label">访客数</div></div>
+        <div class="ds-card"><div class="ds-num ds-bsz" id="busuanzi_value_site_pv">—</div><div class="ds-label">总浏览量</div></div>
+        <div class="ds-card"><div class="ds-num ds-bsz" id="busuanzi_value_page_pv">—</div><div class="ds-label">本页浏览</div></div>
+      </div>
+      <div class="ds-note">
+        由不蒜子统计，从接入后开始计数。纯静态站没有后端，历史访问量无法补算。
+      </div>
+    </div>
+
+    <div class="ds-card ds-block">
       <div class="ds-h">发文热度</div>
       <div class="ds-heat">
         <div class="ds-heat-row ds-heat-head">
@@ -163,6 +175,13 @@ CSS = """
 .ds-num { font-size: 30px; font-weight: 700; color: var(--glass-ink); line-height: 1.2; font-variant-numeric: tabular-nums; }
 .ds-label { margin-top: 6px; font-size: 13px; color: var(--glass-muted); }
 
+/* 访客区：三列，卡片内再套一层卡，去掉多余阴影和底色 */
+.ds-grid-3 { grid-template-columns: repeat(3, 1fr); margin-bottom: 0; }
+.ds-visit .ds-card { background: var(--glass-raised); box-shadow: none; }
+.ds-note { margin-top: 14px; font-size: 12px; line-height: 1.7; color: var(--glass-muted); opacity: .85; }
+
+/* 不蒜子返回的是纯数字，滚动时用 MutationObserver 补千分位 */
+
 .ds-card {
   border-radius: 18px;
   background: var(--glass-surface);
@@ -220,6 +239,9 @@ CSS = """
 
 @media screen and (max-width: 768px) {
   .ds-grid { grid-template-columns: repeat(2, 1fr); }
+  .ds-grid-3 { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .ds-visit .ds-num { font-size: 19px; }
+  .ds-visit .ds-label { font-size: 11px; }
   .ds-two { grid-template-columns: 1fr; }
   .ds-hero { padding: 22px 20px; }
   .ds-block { padding: 18px 16px; }
@@ -257,6 +279,39 @@ prefix = prefix.replace("PAGE_NAME", "数据统计")
 html_out = head + prefix + '<main id="blog-container">' + BODY + "</main>" + tail
 # 注入页面专属样式
 html_out = html_out.replace("</head>", "<style>" + CSS + "</style></head>", 1)
+
+# 千分位：不蒜子把纯数字塞进 span，这里监听变化再格式化，不动它的取值逻辑
+# 手机上 8 位数会把卡片撑爆，超过 5 位改用「万 / 亿」缩写
+FMT_JS = """
+<script>
+(function(){
+  function fmt(el){
+    var raw = el.textContent.replace(/[^0-9]/g, '');
+    if(!raw) return;
+    var n = parseInt(raw, 10), out, w = window.innerWidth;
+    if(n >= 1e8)      out = (n / 1e8).toFixed(1).replace(/\\.0$/, '') + '亿';
+    else if(n >= 1e4) out = w < 768
+                            ? (n / 1e4).toFixed(1).replace(/\\.0$/, '') + '万'
+                            : n.toLocaleString('en-US');
+    else              out = String(n);
+    if(el.textContent !== out) el.textContent = out;
+    el.title = raw.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');
+  }
+  function run(){
+    document.querySelectorAll('.ds-bsz').forEach(fmt);
+  }
+  window.addEventListener('load', function(){
+    run();
+    document.querySelectorAll('.ds-bsz').forEach(function(el){
+      new MutationObserver(function(){ fmt(el); })
+        .observe(el, {childList:true, characterData:true, subtree:true});
+    });
+  });
+  window.addEventListener('resize', run);
+})();
+</script>
+"""
+html_out = html_out.replace("</body>", FMT_JS + "</body>", 1)
 
 os.makedirs(OUT_DIR, exist_ok=True)
 open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8").write(html_out)
