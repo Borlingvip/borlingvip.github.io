@@ -3,7 +3,7 @@
 数据全部来自站内文章：从 4 个列表页抽出 32 篇的日期/分类/标签，
 统计后内联成静态 HTML，不依赖任何第三方统计服务，也不发外部请求。
 """
-import json, os, re, html
+import json, os, re, html, sys
 from collections import Counter
 
 ROOT = "/home/box/work/borling-blog"
@@ -83,6 +83,15 @@ recent = "".join(
 
 avg = total / max(len(years), 1)
 
+# Cloudflare 趋势区（没拿到数据时返回占位卡片，不编造）
+sys.path.insert(0, ROOT)
+try:
+    from cf_trend_block import render as cf_render
+    CF_TREND = cf_render()
+except Exception as _e:  # pragma: no cover
+    print("趋势区渲染跳过:", _e)
+    CF_TREND = ""
+
 BODY = f'''
 <div class="layout" id="content-inner">
   <div id="stats-page">
@@ -106,9 +115,11 @@ BODY = f'''
         <div class="ds-card"><div class="ds-num ds-bsz" id="busuanzi_value_page_pv">—</div><div class="ds-label">本页浏览</div></div>
       </div>
       <div class="ds-note">
-        由不蒜子统计，从接入后开始计数。纯静态站没有后端，历史访问量无法补算。
+        由不蒜子统计，从 <span id="bz-since">2026-12-06</span> 起累计。之前的历史访问没有记录，无法补算。
       </div>
     </div>
+
+    {CF_TREND}
 
     <div class="ds-card ds-block">
       <div class="ds-h">发文热度</div>
@@ -180,7 +191,10 @@ CSS = """
 .ds-visit .ds-card { background: var(--glass-raised); box-shadow: none; }
 .ds-note { margin-top: 14px; font-size: 12px; line-height: 1.7; color: var(--glass-muted); opacity: .85; }
 
-/* 不蒜子返回的是纯数字，滚动时用 MutationObserver 补千分位 */
+/* Cloudflare 趋势区 */
+.cf-sub { margin-left: 10px; font-size: 12px; font-weight: 400; color: var(--glass-muted); }
+.cf-line { display: block; width: 100%; height: 190px; overflow: visible; }
+.cf-k { flex-basis: 118px; font-size: 12px; }
 
 .ds-card {
   border-radius: 18px;

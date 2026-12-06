@@ -223,7 +223,10 @@
 .ds-visit .ds-card { background: var(--glass-raised); box-shadow: none; }
 .ds-note { margin-top: 14px; font-size: 12px; line-height: 1.7; color: var(--glass-muted); opacity: .85; }
 
-/* 不蒜子返回的是纯数字，滚动时用 MutationObserver 补千分位 */
+/* Cloudflare 趋势区 */
+.cf-sub { margin-left: 10px; font-size: 12px; font-weight: 400; color: var(--glass-muted); }
+.cf-line { display: block; width: 100%; height: 190px; overflow: visible; }
+.cf-k { flex-basis: 118px; font-size: 12px; }
 
 .ds-card {
   border-radius: 18px;
@@ -339,7 +342,16 @@ if (true) {
         <div class="ds-card"><div class="ds-num ds-bsz" id="busuanzi_value_page_pv">—</div><div class="ds-label">本页浏览</div></div>
       </div>
       <div class="ds-note">
-        由不蒜子统计，从接入后开始计数。纯静态站没有后端，历史访问量无法补算。
+        由不蒜子统计，从 <span id="bz-since">2026-12-06</span> 起累计。之前的历史访问没有记录，无法补算。
+      </div>
+    </div>
+
+    
+    <div class="ds-card ds-block" id="cf-block">
+      <div class="ds-h">访问趋势</div>
+      <div class="ds-note" style="margin-top:0">
+        Cloudflare 已接入并在记录，但趋势数据还没拉到。配置 API Token 后这里会显示
+        近 30 天曲线、热门页面、来源和地区。
       </div>
     </div>
 
@@ -699,6 +711,7 @@ document.addEventListener('pjax:error', e => {
 </script>
 <!-- heolivephoto:end -->
 <script src="/js/mobile-nav.js?v=20261206.2" data-borling-mobilenav></script><script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" referrerpolicy="no-referrer-when-downgrade"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3f80dc8e97194e669ac046f1ae329532"}'></script>
 
 <script>
 (function(){
