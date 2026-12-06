@@ -115,6 +115,36 @@
   box-shadow: none;
 }
 
+/* #page-name 悬停时主题会叠加一层「回到顶部」文字（::after 白字），靠把原文
+   颜色设成与底色一致来让原文隐形。玻璃皮肤下这条路径失效，原文和「回到顶部」
+   叠印成糊字。这里不再依赖主题的隐藏套路，直接把原文文字透明化，只留 ::after。 */
+#page-header #nav > #nav-group #page-name:is(:hover, :focus-visible) {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+}
+
+#page-header #nav > #nav-group #page-name:is(:hover, :focus-visible)::after {
+  /* 主题给这层设了 top:50% + translateY(-50%)，靠它做垂直居中；
+     覆盖 inset 会同时改掉 top，导致文字冲出胶囊。只补左右方向。 */
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-indent: 0;
+  color: var(--glass-on-active) !important;
+  -webkit-text-fill-color: var(--glass-on-active) !important;
+}
+
+
+
+
+
+
 /* Let the theme's own icon font draw the fixed controls. An earlier revision
    swapped these for local SVG masks, which changed the console glyph and turned
    the mid bar into a dot; the CDN font is reliable, so use the real glyphs. */
