@@ -42,44 +42,90 @@ def gql(token, query, variables):
 
 
 def fetch(acc, token, host, days=DAYS):
-    end = datetime.now(timezone.utc).date()
-    start = end - timedelta(days=days - 1)
-    var = {"acct": acc, "from": str(start), "to": str(end), "host": host}
+    """按 7 天分段查询再合并。
 
-    q = """
+    rumPageloadEventsAdaptiveGroups 用 requestHost 过滤时，窗口超过约 8 天
+    会整体返回空（实测 8 天有数据、10 天归零）。分段规避，每段 ≤7 天。
+    """
+    end = datetime.now(timezone.utc).date()
+    total_start = end - timedelta(days=days - 1)
+
+    Q = """
     query($acct: String!, $from: Date, $to: Date, $host: String) {
       viewer {
         accounts(filter: {accountTag: $acct}) {
           daily: rumPageloadEventsAdaptiveGroups(
             filter: {date_geq: $from, date_leq: $to, requestHost: $host}
-            limit: 400 orderBy: [date_ASC]
+            limit: 400
           ) { count sum { visits } dimensions { date } }
 
           paths: rumPageloadEventsAdaptiveGroups(
             filter: {date_geq: $from, date_leq: $to, requestHost: $host}
-            limit: 10 orderBy: [count_DESC]
+            limit: 20
           ) { count dimensions { requestPath } }
 
           refs: rumPageloadEventsAdaptiveGroups(
             filter: {date_geq: $from, date_leq: $to, requestHost: $host}
-            limit: 8 orderBy: [count_DESC]
+            limit: 20
           ) { count dimensions { refererHost } }
 
           countries: rumPageloadEventsAdaptiveGroups(
             filter: {date_geq: $from, date_leq: $to, requestHost: $host}
-            limit: 8 orderBy: [count_DESC]
+            limit: 20
           ) { count dimensions { countryName } }
         }
       }
     }
     """
-    d = gql(token, q, var)
-    if d.get("errors"):
-        raise RuntimeError(json.dumps(d["errors"], ensure_ascii=False)[:200])
-    accs = ((d.get("data") or {}).get("viewer") or {}).get("accounts") or []
-    if not accs:
-        raise RuntimeError("no account in response")
-    return accs[0], start, end
+
+    daily_map, paths_c, refs_c, ctry_c = {}, {}, {}, {}
+    seg_start = total_start
+    segs = 0
+    while seg_start <= end:
+        seg_end = min(seg_start + timedelta(days=6), end)  # 含首尾共 7 天
+        segs += 1
+        d = gql(token, Q, {"acct": acc, "from": str(seg_start),
+                           "to": str(seg_end), "host": host})
+        if d.get("errors"):
+            raise RuntimeError(json.dumps(d["errors"], ensure_ascii=False)[:200])
+        accs = ((d.get("data") or {}).get("viewer") or {}).get("accounts") or []
+        if not accs:
+            raise RuntimeError("no account in response")
+        b = accs[0]
+        for r in b.get("daily") or []:
+            k = r["dimensions"]["date"]
+            daily_map[k] = {"views": r["count"],
+                            "visits": ((r.get("sum") or {}).get("visits") or 0)}
+        for r in b.get("paths") or []:
+            p = r["dimensions"]["requestPath"] or "/"
+            paths_c[p] = paths_c.get(p, 0) + r["count"]
+        for r in b.get("refs") or []:
+            h = r["dimensions"]["refererHost"] or "直接访问"
+            refs_c[h] = refs_c.get(h, 0) + r["count"]
+        for r in b.get("countries") or []:
+            n = r["dimensions"]["countryName"] or "未知"
+            ctry_c[n] = ctry_c.get(n, 0) + r["count"]
+        seg_start = seg_end + timedelta(days=1)
+
+    daily = []
+    cur = total_start
+    while cur <= end:
+        k = str(cur)
+        v = daily_map.get(k)
+        daily.append({"date": k,
+                      "views": v["views"] if v else 0,
+                      "visits": v["visits"] if v else 0})
+        cur += timedelta(days=1)
+
+    paths = [{"path": k, "views": v}
+             for k, v in sorted(paths_c.items(), key=lambda x: -x[1])[:10]]
+    refs = [{"host": k, "views": v}
+            for k, v in sorted(refs_c.items(), key=lambda x: -x[1])[:8]]
+    countries = [{"name": k, "views": v}
+                 for k, v in sorted(ctry_c.items(), key=lambda x: -x[1])[:8]]
+
+    body = {"daily": daily, "paths": paths, "refs": refs, "countries": countries}
+    return body, total_start, end
 
 
 def main():
@@ -102,27 +148,10 @@ def main():
         json.dump({"ok": False, "reason": str(e)[:100]}, open(OUT, "w"))
         return 0
 
-    def rows(k):
-        return body.get(k) or []
-
-    daily_raw = {r["dimensions"]["date"]: r for r in rows("daily")}
-    # 补零：Cloudflare 只返回有数据的天，折线图需要连续
-    daily = []
-    cur = start
-    while cur <= end:
-        k = str(cur)
-        r = daily_raw.get(k)
-        daily.append({"date": k,
-                      "views": r["count"] if r else 0,
-                      "visits": ((r.get("sum") or {}).get("visits") or 0) if r else 0})
-        cur += timedelta(days=1)
-
-    paths = [{"path": r["dimensions"]["requestPath"] or "/", "views": r["count"]}
-             for r in rows("paths")]
-    refs = [{"host": r["dimensions"]["refererHost"] or "直接访问", "views": r["count"]}
-            for r in rows("refs")]
-    countries = [{"name": r["dimensions"]["countryName"] or "未知", "views": r["count"]}
-                 for r in rows("countries")]
+    daily = body["daily"]
+    paths = body["paths"]
+    refs = body["refs"]
+    countries = body["countries"]
 
     total_views = sum(d["views"] for d in daily)
     total_visits = sum(d["visits"] for d in daily)

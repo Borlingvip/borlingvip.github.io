@@ -348,11 +348,42 @@ if (true) {
 
     
     <div class="ds-card ds-block" id="cf-block">
-      <div class="ds-h">访问趋势</div>
-      <div class="ds-note" style="margin-top:0">
-        Cloudflare 已接入并在记录，但趋势数据还没拉到。配置 API Token 后这里会显示
-        近 30 天曲线、热门页面、来源和地区。
+      <div class="ds-h">访问趋势
+        <span class="cf-sub">近 30 天 · 浏览 2 · 访问 2</span>
       </div>
+      
+    <svg class="cf-line" viewBox="0 0 100 34" preserveAspectRatio="none"
+         role="img" aria-label="近 30 天浏览趋势">
+      <defs>
+        <linearGradient id="cfGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--glass-active)" stop-opacity=".28"/>
+          <stop offset="100%" stop-color="var(--glass-active)" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <polygon points="3,31 3.00,31.00 6.24,31.00 9.48,31.00 12.72,31.00 15.97,31.00 19.21,31.00 22.45,31.00 25.69,31.00 28.93,31.00 32.17,31.00 35.41,31.00 38.66,31.00 41.90,31.00 45.14,31.00 48.38,31.00 51.62,31.00 54.86,31.00 58.10,31.00 61.34,31.00 64.59,31.00 67.83,31.00 71.07,31.00 74.31,31.00 77.55,31.00 80.79,31.00 84.03,31.00 87.28,31.00 90.52,31.00 93.76,31.00 97.00,3.00 97.00,31" fill="url(#cfGrad)"/>
+      <polyline points="3.00,31.00 6.24,31.00 9.48,31.00 12.72,31.00 15.97,31.00 19.21,31.00 22.45,31.00 25.69,31.00 28.93,31.00 32.17,31.00 35.41,31.00 38.66,31.00 41.90,31.00 45.14,31.00 48.38,31.00 51.62,31.00 54.86,31.00 58.10,31.00 61.34,31.00 64.59,31.00 67.83,31.00 71.07,31.00 74.31,31.00 77.55,31.00 80.79,31.00 84.03,31.00 87.28,31.00 90.52,31.00 93.76,31.00 97.00,3.00" fill="none" stroke="var(--glass-active)"
+                stroke-width=".55" stroke-linejoin="round" stroke-linecap="round"
+                vector-effect="non-scaling-stroke"/>
+      <circle cx="97.00" cy="3.00" r="1.1" fill="var(--glass-active)"/><text x="97.00" y="1.00" text-anchor="middle" font-size="2.6" fill="var(--glass-muted)">2</text>
+      <text x="3.00" y="33.6" text-anchor="start" font-size="2.4" fill="var(--glass-muted)">11-07</text><text x="51.62" y="33.6" text-anchor="middle" font-size="2.4" fill="var(--glass-muted)">11-22</text><text x="97.00" y="33.6" text-anchor="end" font-size="2.4" fill="var(--glass-muted)">12-06</text>
+    </svg>
+    </div>
+
+    <div class="ds-two">
+      <div class="ds-card ds-block">
+        <div class="ds-h">热门页面</div>
+        <ul class="ds-rows"><li><span class="ds-k cf-k" title="/">/</span><span class="ds-track"><i style="width:100%"></i></span><span class="ds-v">1</span></li><li><span class="ds-k cf-k" title="/stats/">/stats/</span><span class="ds-track"><i style="width:100%"></i></span><span class="ds-v">1</span></li></ul>
+      </div>
+      <div class="ds-card ds-block">
+        <div class="ds-h">访问来源</div>
+        <ul class="ds-rows"><li><span class="ds-k cf-k" title="直接访问">直接访问</span><span class="ds-track"><i style="width:100%"></i></span><span class="ds-v">2</span></li></ul>
+      </div>
+    </div>
+
+    <div class="ds-card ds-block">
+      <div class="ds-h">访问地区</div>
+      <ul class="ds-rows"><li><span class="ds-k cf-k" title="US">US</span><span class="ds-track"><i style="width:100%"></i></span><span class="ds-v">2</span></li></ul>
+      <div class="ds-note">数据来自 Cloudflare Web Analytics，更新于 2026-12-06 14:01 UTC</div>
     </div>
 
     <div class="ds-card ds-block">
