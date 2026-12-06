@@ -519,11 +519,12 @@ body:not(.read-mode) #content-inner > #post #article-container :is(h1, h2, h3, h
   }
 }
 
-/* The theme hardcodes the dropdown's .back-menu-list to 340px, which spills past
-   a 320–360px screen. Shrink the list to the viewport, but keep the two-column
-   grid: each item is 150px + 16px of margins in the theme, so pin it to half the
-   row instead — otherwise the items wrap into one long column on small phones. */
-@media (max-width: 400px) {
+/* Below 380px the theme's hardcoded 340px .back-menu-list no longer fits the
+   screen (its right column runs off the edge). Shrink the list to the viewport
+   AND pin each item to half the row: leaving the theme's fixed 150px items in a
+   narrower list makes them wrap into one long column, which is not the layout
+   we want. 390px and up keep the theme's original 340px two-column sizing. */
+@media (max-width: 380px) {
   #nav .back-home-button .back-menu-list {
     width: calc(100vw - 56px) !important;
   }
