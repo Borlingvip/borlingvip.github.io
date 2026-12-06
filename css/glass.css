@@ -304,6 +304,17 @@ body:not(.read-mode) #web_bg {
   text-shadow: none;
 }
 
+/* 小结：部分小细节在移动端统一。 */
+
+/* 手机端第一张文章卡与其余卡片宽度对齐（主人 2026-12-06）。
+   主题的手机规则只写在 :not(:first-child) 上，于是每页第一篇顶满屏宽、
+   其余内缩 20px，同屏并排看非常突兀。这里把第一张补上同样的左右边距。 */
+@media screen and (max-width: 768px) {
+  #recent-posts > .recent-post-item:first-child {
+    margin: 0 20px;
+  }
+}
+
 /* Paper cards and the homepage bulletin shell share an opaque surface. */
 #blog-container > #bbTimeList,
 #content-inner #recent-posts > .recent-post-item,
@@ -369,6 +380,23 @@ body:not(.read-mode) #content-inner > #post #article-container :is(h1, h2, h3, h
   border: 1px solid var(--glass-control-line);
   border-radius: 999px;
   padding-inline: .62em;
+}
+
+/* 侧栏话题胶囊收小（主人 2026-12-06）。主题给每个 <a> 写了内联
+   font-size:1.05rem，再叠 body 的 line-height:2，单颗胶囊涨到 36px 高、
+   6 颗占三行，在 350px 侧栏里显得又大又挤。用 !important 压过内联字号，
+   行高改成贴合文字，整体回到紧凑的一行半。 */
+#aside-content .card-tag-cloud a {
+  font-size: .8rem !important;
+  line-height: 1.55;
+  padding-block: .16em;
+  margin-right: 4px;
+  margin-bottom: 5px;
+}
+
+#aside-content .card-tag-cloud a sup {
+  font-size: .72em;
+  margin-left: 1px;
 }
 
 #aside-content .card-tag-cloud a sup,
