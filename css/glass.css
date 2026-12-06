@@ -387,15 +387,16 @@ body:not(.read-mode) #content-inner > #post #article-container :is(h1, h2, h3, h
    6 颗占三行，在 350px 侧栏里显得又大又挤。用 !important 压过内联字号，
    行高改成贴合文字，整体回到紧凑的一行半。 */
 #aside-content .card-tag-cloud a {
-  font-size: .8rem !important;
+  font-size: .75rem !important;
   line-height: 1.55;
-  padding-block: .16em;
+  padding-block: .14em;
+  padding-inline: .52em;
   margin-right: 4px;
   margin-bottom: 5px;
 }
 
 #aside-content .card-tag-cloud a sup {
-  font-size: .72em;
+  font-size: .7em;
   margin-left: 1px;
 }
 
