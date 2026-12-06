@@ -520,11 +520,21 @@ body:not(.read-mode) #content-inner > #post #article-container :is(h1, h2, h3, h
 }
 
 /* The theme hardcodes the dropdown's .back-menu-list to 340px, which spills past
-   a 320–360px screen and clips the right-hand column. Let it shrink to the
-   viewport instead. */
+   a 320–360px screen. Shrink the list to the viewport, but keep the two-column
+   grid: each item is 150px + 16px of margins in the theme, so pin it to half the
+   row instead — otherwise the items wrap into one long column on small phones. */
 @media (max-width: 400px) {
   #nav .back-home-button .back-menu-list {
     width: calc(100vw - 56px) !important;
+  }
+
+  #nav .back-home-button .back-menu-list .back-menu-item {
+    width: calc(50% - 16px) !important;
+    min-width: 0 !important;
+  }
+
+  #nav .back-home-button .back-menu-list .back-menu-item .back-menu-item-text {
+    min-width: 0;
   }
 }
 
