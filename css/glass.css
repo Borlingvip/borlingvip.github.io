@@ -145,6 +145,34 @@
 
 
 
+/* 左上角站点名改用内联 SVG 字标（像素风「Hello! Borling」）。
+   用 currentColor 取导航文字色，深色模式自动跟随，不需要另做一套图。 */
+#nav #site-name .title .site-logo {
+  display: block;
+  height: 22px;
+  width: auto;
+  max-width: min(46vw, 240px);
+  overflow: visible;
+}
+
+@media (max-width: 768px) {
+  #nav #site-name .title .site-logo {
+    height: 19px;
+    max-width: 52vw;
+  }
+}
+
+/* 主题在 hover 时把 .title 淡出、换成一个房子图标；换成字标后这套切换
+   会让 logo 忽隐忽现，这里让字标保持常显，只做颜色变化。 */
+#blog_name #site-name:hover .title,
+#blog_name #site-name:hover .title .site-logo {
+  opacity: 1 !important;
+}
+
+#blog_name #site-name:hover i {
+  opacity: 0 !important;
+}
+
 /* Let the theme's own icon font draw the fixed controls. An earlier revision
    swapped these for local SVG masks, which changed the console glyph and turned
    the mid bar into a dot; the CDN font is reliable, so use the real glyphs. */
