@@ -539,6 +539,55 @@ body:not(.read-mode) #content-inner > #post #article-container :is(h1, h2, h3, h
   }
 }
 
+/* ===== 手机端导航只留一个入口：左上风车接管右侧汉堡 ===== */
+/* 主题在窄屏才显示 #toggle-menu（三横线），点开的是 #sidebar-menus 抽屉，
+   内容和风车的下拉面板高度重合。这里把汉堡藏掉，风车点击直接开抽屉，
+   这样「显示模式」「标签云」「站点数据」这些抽屉独有的功能也都还能用。
+   汉堡元素本身必须留在 DOM：main.js 的 openMobileMenu()/refreshFn() 会给它绑事件。
+
+   开关放在 body 的 .windmill-nav 上，由 js/mobile-nav.js 挂载：
+   主题的汉堡不只在 ≤768 出现，而是在 `#nav.hide-menu`（菜单放不下）时出现，
+   窄桌面窗口也会命中，所以不能只靠媒体查询。 */
+body.windmill-nav #nav #toggle-menu,
+body.windmill-nav #nav.hide-menu #toggle-menu {
+  display: none !important;
+}
+
+/* 风车原本靠 hover 展开的下拉面板，这时会和抽屉重复出现，关掉。 */
+body.windmill-nav #nav #blog_name .back-home-button:hover .back-menu-list-groups,
+body.windmill-nav #nav #blog_name .back-home-button .back-menu-list-groups {
+  display: none !important;
+}
+
+/* 抽屉里主题还塞了一套可折叠菜单（.menus_items），和上面的分组菜单
+   （.back-menu-list-groups）是同一批链接，只留更好看的分组网格。 */
+body.windmill-nav #sidebar #sidebar-menus > .menus_items {
+  display: none !important;
+}
+
+/* 入口在左上角，抽屉就也从左侧滑出——从右边滑过来会让人以为还是那个汉堡菜单。
+   主题默认 right:-300px + .open{translate3d(-100%)}，这里反着写。 */
+body.windmill-nav #sidebar #sidebar-menus {
+  right: auto !important;
+  left: -300px !important;
+  border-left: 0 !important;
+  border-right: var(--style-border-always);
+}
+
+body.windmill-nav #sidebar #sidebar-menus.open {
+  -webkit-transform: translate3d(100%, 0, 0);
+  -moz-transform: translate3d(100%, 0, 0);
+  -o-transform: translate3d(100%, 0, 0);
+  -ms-transform: translate3d(100%, 0, 0);
+  transform: translate3d(100%, 0, 0) !important;
+}
+
+/* 风车按钮这时就是主入口，给个明确的按压反馈。 */
+body.windmill-nav #nav #blog_name .back-home-button:active {
+  background-color: var(--glass-active);
+  color: var(--glass-on-active);
+}
+
 /* A solid, uncluttered fallback for high contrast modes. */
 @media (forced-colors: active) {
   #nav > #nav-group::before {
