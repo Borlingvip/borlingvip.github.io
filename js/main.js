@@ -537,8 +537,9 @@ document.addEventListener("DOMContentLoaded", function () {
       const winHeight = document.documentElement.clientHeight;
       const contentMath =
         docHeight > winHeight ? docHeight - winHeight : document.documentElement.scrollHeight - winHeight;
-      const scrollPercent = currentTop / contentMath;
-      const scrollPercentRounded = Math.round(scrollPercent * 100);
+      const scrollPercent = contentMath > 0 ? currentTop / contentMath : 1;
+      let scrollPercentRounded = Math.round(scrollPercent * 100);
+      if (!Number.isFinite(scrollPercentRounded)) scrollPercentRounded = 100;
       const percentage = scrollPercentRounded > 100 ? 100 : scrollPercentRounded <= 0 ? 1 : scrollPercentRounded;
       $percentBtn.textContent = percentage;
 
