@@ -17,7 +17,7 @@ import stat
 import tempfile
 from urllib.parse import unquote, urlsplit
 
-VERSION = '20261207.1'
+VERSION = '20261207.2'
 JS_PATH = '/js/status-dot.js'
 MARKER = 'data-borling-status-dot'
 TAG = f'<script src="{JS_PATH}?v={VERSION}" {MARKER} defer></script>'

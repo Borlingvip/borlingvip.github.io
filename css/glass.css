@@ -884,7 +884,7 @@ body.windmill-nav #nav #blog_name .back-home-button:active {
   display: inline-flex;
   align-items: center;
   gap: .35rem;
-  margin: 8px 0 8px 1rem;
+  margin: 8px 0 8px .55rem;
   font-size: .82rem;
   line-height: 1;
   color: var(--glass-muted);
@@ -917,7 +917,7 @@ body.windmill-nav #nav #blog_name .back-home-button:active {
 
 #footer-bar .borling-status-dot[data-state="ok"] .bsd-dot {
   background-color: #10b981;
-  box-shadow: 0 0 7px rgb(16 185 129 / .55);
+  box-shadow: 0 0 4px rgb(16 185 129 / .4);
   animation: bsdGlow 2.4s ease-in-out infinite;
 }
 
@@ -963,8 +963,8 @@ body.windmill-nav #nav #blog_name .back-home-button:active {
 }
 
 @keyframes bsdGlow {
-  0%, 100% { box-shadow: 0 0 6px rgb(16 185 129 / .45); }
-  50% { box-shadow: 0 0 11px rgb(16 185 129 / .8); }
+  0%, 100% { box-shadow: 0 0 3px rgb(16 185 129 / .35); }
+  50% { box-shadow: 0 0 7px rgb(16 185 129 / .6); }
 }
 
 @keyframes bsdBlink {
@@ -974,8 +974,8 @@ body.windmill-nav #nav #blog_name .back-home-button:active {
 
 @media screen and (max-width: 768px) {
   #footer-bar .borling-status-dot {
-    margin-left: 0;
-    margin-right: 1rem;
+    margin-left: .7rem;
+    margin-right: 0;
     font-size: .78rem;
   }
 }

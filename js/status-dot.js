@@ -22,7 +22,11 @@
   var observer = null;
 
   function ensure() {
-    var bar = document.querySelector('#footer-bar .footer-bar-right');
+    // 挂在「©2020 - 2026 By Borling」右边：插进 .footer-bar-left 里
+    // #footer-bar-tips 的后面，跟版权行同排。找不到版权块时退回右侧栏。
+    var anchor = document.querySelector('#footer-bar-tips');
+    var host = anchor && anchor.parentElement;
+    var bar = host || document.querySelector('#footer-bar .footer-bar-right');
     if (!bar) return null;
 
     var el = bar.querySelector('.borling-status-dot');
@@ -46,7 +50,11 @@
 
     el.appendChild(dot);
     el.appendChild(text);
-    bar.appendChild(el);
+    if (bar.contains(anchor)) {
+      anchor.insertAdjacentElement('afterend', el);
+    } else {
+      bar.appendChild(el);
+    }
     return el;
   }
 
