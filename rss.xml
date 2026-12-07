@@ -5,14 +5,74 @@
         <link>https://borling.daydayupup.com</link>
         <description>Borling 的个人博客：记录数码、生活与技术随笔，分享 Hexo 美化与日常灵感。</description>
         <language>zh-CN</language>
-        <pubDate>Mon, 26 Oct 2026 21:30:00 +0800</pubDate>
-        <lastBuildDate>Mon, 26 Oct 2026 21:30:00 +0800</lastBuildDate>
+        <pubDate>Mon, 07 Dec 2026 15:30:00 +0800</pubDate>
+        <lastBuildDate>Mon, 07 Dec 2026 15:30:00 +0800</lastBuildDate>
         <category>Tag Plugins</category>
         <category>Hexo</category>
         <category>小米18Pro</category>
         <category>背屏</category>
         <category>记录</category>
         <category>手机</category>
+        <item>
+            <guid isPermalink="true">https://borling.daydayupup.com/posts/25799/</guid>
+            <title>把走过的地方，画成一张能筛选的地图</title>
+            <link>https://borling.daydayupup.com/posts/25799/</link>
+            <pubDate>Mon, 07 Dec 2026 15:30:00 +0800</pubDate>
+            <description><![CDATA[ &lt;p&gt;&lt;img src=&#34;https://oss.borling.daydayupup.com/post/2026/12.07/01-hero.png&#34; alt=&#34;头图&#34;&gt;&lt;br&gt;先说说我为啥要做这个。&lt;/p&gt;
+&lt;p&gt;我平时出去玩会拍照，回来写点东西发在博客上。时间一长就发现一个问题：东西越攒越多，可我完全想不起来哪年去过哪儿。翻博客得一篇一篇翻，朋友圈又是按时间倒着排的，找起来特别累。&lt;/p&gt;
+&lt;p&gt;我就想要一张图。所有去过的地方在图上是个红点，点一下能看见照片和当天写的东西。最好还能按省份筛一下，比如「我四川都去过哪些地方」。&lt;/p&gt;
+&lt;p&gt;现成的地图产品其实挺多的，但都得把照片和位置传到别人服务器上，样式也没法改。后来我想，我要的好像也没多复杂：一张地图，一堆点，几个筛选按钮。是不是可以自己搭一个？&lt;/p&gt;
+&lt;p&gt;试了一下，确实可以。整个过程比我想的简单。&lt;/p&gt;
+&lt;h2 id=&#34;一共就三个文件&#34;&gt;&lt;a href=&#34;#一共就三个文件&#34; class=&#34;headerlink&#34; title=&#34;一共就三个文件&#34;&gt;&lt;/a&gt;一共就三个文件&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;index.html&lt;/code&gt; —— 页面本身。地图放哪、按钮长什么样、点开弹窗里显示啥，全写在这一个文件里。&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;data.js&lt;/code&gt; —— 就是一份名单，每一条是：坐标、名字、省份、一句话、一张图。加个新地方，就在这加六行。&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;deploy.py&lt;/code&gt; —— 一个上传文件的小脚本，跑一下就把改好的东西传上去。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;没有后端，没有数据库，也没装什么框架。地图用的是 Leaflet 这个开源的库，一百多 KB，加载挺快。底图用的是高德的瓦片（就是高德地图那些一张张小图片拼起来的东西）。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://oss.borling.daydayupup.com/post/2026/12.07/02-filter.png&#34; alt=&#34;按省份筛选&#34;&gt;&lt;/p&gt;
+&lt;p&gt;筛选按钮做起来比我想的容易：我把所有点位的省名列出来，重复的去掉，剩几个省就生成几个按钮。点哪个省，就把不是这个省的点从地图上拿掉，然后把画面挪到剩下的点那儿。&lt;/p&gt;
+&lt;p&gt;没什么高深的东西，几十行就写完了。但这个过程里我踩了两个坑，花的时间比写加起来还多。&lt;/p&gt;
+&lt;h2 id=&#34;第一个坑：坐标怎么对都对不准&#34;&gt;&lt;a href=&#34;#第一个坑：坐标怎么对都对不准&#34; class=&#34;headerlink&#34; title=&#34;第一个坑：坐标怎么对都对不准&#34;&gt;&lt;/a&gt;第一个坑：坐标怎么对都对不准&lt;/h2&gt;&lt;p&gt;先说坐标是啥。每个地点在地球上有个位置，用两个数字表示，叫经纬度。我要把这些地点标到地图上，就得先查到它们的经纬度。&lt;/p&gt;
+&lt;p&gt;我一开始的做法特别自然：去查一下景点叫什么，拿到经纬度，填进去，完事。结果打开页面一看，所有点都往一个方向偏了几百米。河这边的小馆子标到河对岸去了，山门口的点标到山上去了。&lt;/p&gt;
+&lt;p&gt;我一开始以为是数据源不准，换了几个网站重新查，还是偏。后来才知道原因：&lt;/p&gt;
+&lt;p&gt;查坐标的服务给的是全球通用的那套坐标（叫 WGS84），但国内的地图软件用的是另一套，叫 GCJ-02，这俩之间有个固定的偏移，法律要求这么做的，不是 bug。&lt;/p&gt;
+&lt;p&gt;而且这个偏移不是”统一往东挪几百米”这么简单，每个地方挪的量都不太一样。所以没法手动调数字把它调准，今天调好了，明天换个地方又偏了。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://oss.borling.daydayupup.com/post/2026/12.07/03-offset.png&#34; alt=&#34;坐标偏移示意&#34;&gt;&lt;/p&gt;
+&lt;p&gt;最后的解决办法，说穿了就一句话：&lt;strong&gt;数据里只存全球通用那套坐标，往地图上放的时候再转一次。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;为什么不在数据里直接存国内那套？其实也能用，但以后万一想换底图、换个地图服务商，或者把数据导出来给别的工具用，所有坐标都得重算一遍，而且不一定算得回来。存原始那套的话，以后想怎么换都行。&lt;/p&gt;
+&lt;p&gt;这个想法不是我本来就想明白的，是折腾完了才有感觉的。&lt;/p&gt;
+&lt;h2 id=&#34;第二个坑：明明传上去了，网页还是旧的&#34;&gt;&lt;a href=&#34;#第二个坑：明明传上去了，网页还是旧的&#34; class=&#34;headerlink&#34; title=&#34;第二个坑：明明传上去了，网页还是旧的&#34;&gt;&lt;/a&gt;第二个坑：明明传上去了，网页还是旧的&lt;/h2&gt;&lt;p&gt;这个坑更气人，因为它不报错。&lt;/p&gt;
+&lt;p&gt;我改完 &lt;code&gt;data.js&lt;/code&gt;，跑脚本，脚本说”上传成功”，页面刷新——还是旧的。我清缓存，换浏览器，换手机打开，全是旧的。折腾了快一个小时，一直怀疑是自己传错文件夹了。&lt;/p&gt;
+&lt;p&gt;其实文件早就传上去了。问题出在加速服务（CDN）上。&lt;/p&gt;
+&lt;p&gt;静态的文件会被缓存很久，我这边一看，缓存时间设的是十年。而且文件被缓存之后，请求根本不会再回到服务器上，直接就把旧的给你了。&lt;/p&gt;
+&lt;p&gt;它凭什么判断”这是同一个文件”？看的是文件名和网址。我改的只是内容，网址一模一样，那在它看来就是同一个东西，没有理由重新去拿。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://oss.borling.daydayupup.com/post/2026/12.07/04-cache.png&#34; alt=&#34;CDN 缓存示意&#34;&gt;&lt;/p&gt;
+&lt;p&gt;想明白之后就好办了：让网址跟着内容变。&lt;/p&gt;
+&lt;figure class=&#34;highlight plaintext&#34;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&#34;gutter&#34;&gt;&lt;pre&gt;&lt;span class=&#34;line&#34;&gt;1&lt;/span&gt;&lt;br&gt;&lt;/pre&gt;&lt;/td&gt;&lt;td class=&#34;code&#34;&gt;&lt;pre&gt;&lt;span class=&#34;line&#34;&gt;data.js 内容算个哈希值 → 网址写成 data.js?v=这个哈希&lt;/span&gt;&lt;br&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/figure&gt;
+
+&lt;p&gt;内容一改，哈希就变，网址就变，它就当新文件重新拿了。内容没改的时候就一直用缓存，也挺好。&lt;/p&gt;
+&lt;p&gt;说实话这个办法不是我想的，是搜出来的，前端圈里用了很多年了。我一开始压根没往这想，觉得”静态网站哪来的缓存问题”，结果恰恰是静态的最容易踩。&lt;/p&gt;
+&lt;p&gt;顺便记一笔：版本号一定让脚本自己算，千万别手写。手写的话总有一天会忘，忘了就又是一小时的自我怀疑。&lt;/p&gt;
+&lt;h2 id=&#34;还有个笨办法，但挺好用&#34;&gt;&lt;a href=&#34;#还有个笨办法，但挺好用&#34; class=&#34;headerlink&#34; title=&#34;还有个笨办法，但挺好用&#34;&gt;&lt;/a&gt;还有个笨办法，但挺好用&lt;/h2&gt;&lt;p&gt;坐标对不对，光看数字是看不出来的，日志也不会告诉你有问题。&lt;/p&gt;
+&lt;p&gt;我的办法是：把点周围几张地图小图拼成一张大的，然后在算好的位置上画个红圈，直接用眼睛看红圈落在哪。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://oss.borling.daydayupup.com/post/2026/12.07/06-tiles.png&#34; alt=&#34;拼瓦片核对坐标&#34;&gt;&lt;/p&gt;
+&lt;p&gt;落在门口、落在路口、落在水里，一眼就看出来了。比对着经纬度反复数小数点快多了。&lt;/p&gt;
+&lt;p&gt;页面我也是这么检查的：改完样式不靠”我觉得应该没问题”，直接让程序截个图，看真实长什么样。有几次我特别自信地说改好了，截出来一看整页白屏，那种感觉确实长记性。&lt;/p&gt;
+&lt;h2 id=&#34;几个小零碎&#34;&gt;&lt;a href=&#34;#几个小零碎&#34; class=&#34;headerlink&#34; title=&#34;几个小零碎&#34;&gt;&lt;/a&gt;几个小零碎&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;透明的东西会挡点击。&lt;/strong&gt; 顶部那排按钮外面套了一层”点了能穿透”的壳（为了不挡住拖地图），结果按钮本身也点不动了，得单独给按钮加回来。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;有的地名推不出省份。&lt;/strong&gt; 有些寨子、古镇名字里不带省名，筛选按钮里就凭空少一个。后来规定：推不出来就必须自己写省份，不写就是数据错了。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;点太挤会叠在一起。&lt;/strong&gt; 我试过做那种聚合的大圆圈，看着挺专业，但原来那种一个个红点的感觉没了，当天就改回来了。挤就挤吧，反正能筛能放大。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;图片别直接放原图。&lt;/strong&gt; 手机拍的一张五六 MB，弹窗里转半天才出来。后来统一导了一份 1600 宽的版本，快多了。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;最后&#34;&gt;&lt;a href=&#34;#最后&#34; class=&#34;headerlink&#34; title=&#34;最后&#34;&gt;&lt;/a&gt;最后&lt;/h2&gt;&lt;p&gt;&lt;img src=&#34;https://oss.borling.daydayupup.com/post/2026/12.07/05-popup.png&#34; alt=&#34;点开的样子&#34;&gt;&lt;/p&gt;
+&lt;p&gt;这东西做完，没有一行后端代码，没有数据库，也没装什么工具。它解决的就是一个很小的需求，但解决得挺舒服：加个地方，多写六行；改外观，改一个文件；发出去，跑个脚本。&lt;/p&gt;
+&lt;p&gt;我觉得做小东西最大的好处是，每个细节你都清楚为什么。坐标为什么这么存，缓存为什么这么设，这个按钮为什么要加那一行——都有答案，而且是你自己折腾出来的，不是抄的。&lt;/p&gt;
+&lt;p&gt;如果你也想弄点什么，我只有一句建议：先做一个最小、只有你自己会用的版本。别一上来就想着以后怎么扩展。先让它跑起来，坑你自然会踩到——踩过的那些，才是真正属于你的部分。&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;img src=&#34;https://oss.borling.daydayupup.com/post/2026/12.07/top.jpg&#34; alt=&#34;头图&#34;&gt;&lt;br&gt;欢迎大家访问我的旅行地图 &lt;a class=&#34;btn-anzhiyu &#34; href=&#34;https://map.borling.vip/&#34; 
+  title=&#34;Borling Map&#34;&gt;&lt;i class=&#34;anzhiyufont anzhiyu-icon-circle-arrow-right&#34;&gt;&lt;/i&gt;&lt;span&gt;Borling Map&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+ ]]></description>
+        </item>
         <item>
             <guid isPermalink="true">https://borling.daydayupup.com/posts/56549/</guid>
             <title>背屏、像素小人和三次换机</title>
@@ -1523,19 +1583,6 @@
             <pubDate>Sun, 12 Jan 2025 15:30:00 +0800</pubDate>
             <description><![CDATA[ &lt;p&gt;&lt;img src=&#34;https://oss.borling.daydayupup.com/post/2025/01.12/1.png&#34;&gt;&lt;/p&gt;
  ]]></description>
-        </item>
-        <item>
-            <guid isPermalink="true">https://borling.daydayupup.com/posts/61592/</guid>
-            <title>明天，将与马拉松吴向东会长共频一个起跑线！</title>
-            <link>https://borling.daydayupup.com/posts/61592/</link>
-            <pubDate>Fri, 06 Dec 2024 22:00:00 +0800</pubDate>
-            <description><![CDATA[ &lt;div class=&#34;gallery&#34;&gt;
-  &lt;div class=&#34;fj-gallery page_img_lazyload  data&#34; data-rowHeight=&#34;220&#34; data-limit=&#34;10&#34;&gt;
-    &lt;span class=&#34;gallery-data&#34;&gt;[{&#34;url&#34;:&#34;https://oss.borling.daydayupup.com/post/2024/12.06/1.png&#34;,&#34;alt&#34;:&#34;&#34;},{&#34;url&#34;:&#34;https://oss.borling.daydayupup.com/post/2024/12.06/2.png&#34;,&#34;alt&#34;:&#34;&#34;},{&#34;url&#34;:&#34;https://oss.borling.daydayupup.com/post/2024/12.06/3.png&#34;,&#34;alt&#34;:&#34;&#34;},{&#34;url&#34;:&#34;https://oss.borling.daydayupup.com/post/2024/12.06/4.png&#34;,&#34;alt&#34;:&#34;&#34;},{&#34;url&#34;:&#34;https://oss.borling.daydayupup.com/post/2024/12.06/5.png&#34;,&#34;alt&#34;:&#34;&#34;},{&#34;url&#34;:&#34;https://oss.borling.daydayupup.com/post/2024/12.06/6.png&#34;,&#34;alt&#34;:&#34;&#34;},{&#34;url&#34;:&#34;https://oss.borling.daydayupup.com/post/2024/12.06/7.png&#34;,&#34;alt&#34;:&#34;&#34;},{&#34;url&#34;:&#34;https://oss.borling.daydayupup.com/post/2024/12.06/8.png&#34;,&#34;alt&#34;:&#34;&#34;},{&#34;url&#34;:&#34;https://oss.borling.daydayupup.com/post/2024/12.06/9.png&#34;,&#34;alt&#34;:&#34;&#34;},{&#34;url&#34;:&#34;https://oss.borling.daydayupup.com/post/2024/12.06/10.png&#34;,&#34;alt&#34;:&#34;&#34;},{&#34;url&#34;:&#34;https://oss.borling.daydayupup.com/post/2024/12.06/11.png&#34;,&#34;alt&#34;:&#34;&#34;}]&lt;/span&gt;
-  &lt;/div&gt;&lt;button class=&#34;gallery-load-more&#34; style=&#34;opacity:0&#34;&gt;
-  &lt;span&gt;加载更多&lt;/span&gt;
-  &lt;i class=&#34;anzhiyufont anzhiyu-icon-arrow-down&#34;&gt;&lt;/i&gt;
-  &lt;/button&gt;&lt;/div&gt; ]]></description>
         </item>
     </channel>
 </rss>
