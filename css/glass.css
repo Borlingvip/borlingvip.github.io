@@ -1,0 +1,879 @@
+/* Borling · Glacier Ink
+   One optical layer above a solid, ink-and-paper reading surface.
+   Keep the theme's 60px nav rail, layout, and scroll-state classes intact. */
+:root {
+  --glass-canvas: #edf2fa;
+  --glass-surface: #fff;
+  --glass-raised: #f5f7ff;
+  --glass-line: #d4deee;
+  --glass-control-line: #7886a3;
+  --glass-ink: #162440;
+  --glass-muted: #425271;
+  --glass-active: #294db1;
+  --glass-on-active: #fff;
+  --glass-focus: #3458c3;
+  --glass-paper-shadow: 0 6px 20px -16px #293e7061;
+  --glass-dock-base: #f7faff;
+  --glass-dock-filtered: rgb(245 250 255 / .72);
+  --glass-dock-edge: #7992bd96;
+  --glass-dock-glint: #fff;
+  --glass-dock-color: #b9dcff8c;
+  --glass-dock-low: #6986b23d;
+  --glass-dock-shadow: 0 8px 22px -13px #324d8b80, 0 2px 5px #284b7e14;
+  --glass-cover: linear-gradient(148deg, #e8f0ff, #d5e3f5 55%, #ede8fc);
+  --glass-plume: #d4e5ff;
+}
+
+:root[data-theme="dark"] {
+  --glass-canvas: #101623;
+  --glass-surface: #202a3b;
+  --glass-raised: #29354e;
+  --glass-line: #33415d;
+  --glass-control-line: #7987a7;
+  --glass-ink: #f0f4ff;
+  --glass-muted: #cbd7ef;
+  --glass-active: #adc6ff;
+  --glass-on-active: #101d39;
+  --glass-focus: #c1d6ff;
+  --glass-paper-shadow: 0 8px 22px -15px #030713c9;
+  --glass-dock-base: #1a2438;
+  --glass-dock-filtered: rgb(21 31 53 / .79);
+  --glass-dock-edge: #8baafa85;
+  --glass-dock-glint: #cfdefbad;
+  --glass-dock-color: #91bbff4f;
+  --glass-dock-low: #040914ac;
+  --glass-dock-shadow: 0 10px 24px -10px #030a1de6, 0 2px 5px #04091166;
+  --glass-cover: linear-gradient(148deg, #2a3e60, #1e2b45 55%, #34304c);
+  --glass-plume: #1a273d;
+}
+
+/* The optical capsule is a non-interactive layer, not the control group itself.
+   Paint it underneath the existing links without clipping their dropdowns. */
+#page-header:is(:not(.nav-fixed), .nav-fixed.nav-visible) #nav {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* The theme draws a 1px `outline` on the whole nav once it pins. It sits on the
+   outer edge of the 60px rail, so it reads as a stray hairline under the capsule. */
+#page-header.nav-fixed #nav,
+#page-header.post-bg.nav-fixed #nav {
+  outline: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+@media screen and (max-width: 768px) {
+  #page-header.post-bg.nav-fixed #nav {
+    border-bottom: 0 !important;
+  }
+}
+
+#nav > #nav-group {
+  isolation: isolate;
+}
+
+#nav > #nav-group::before {
+  position: absolute;
+  z-index: -1;
+  inset: 6px -7px;
+  content: "";
+  pointer-events: none;
+  border: 1px solid var(--glass-dock-edge);
+  border-radius: 999px;
+  background-color: var(--glass-dock-base);
+  background-image:
+    radial-gradient(ellipse 78% 54% at 18% 0%, var(--glass-dock-color), transparent 75%),
+    linear-gradient(110deg, transparent 64%, var(--glass-dock-color) 112%);
+  box-shadow:
+    inset 0 1px 0 var(--glass-dock-glint),
+    inset 0 -2px 3px var(--glass-dock-low),
+    var(--glass-dock-shadow);
+}
+
+@media (min-width: 901px) {
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    #nav > #nav-group::before {
+      background-color: var(--glass-dock-filtered);
+      -webkit-backdrop-filter: blur(15px) saturate(145%);
+      backdrop-filter: blur(15px) saturate(145%);
+    }
+  }
+}
+
+#page-header #nav > #nav-group :is(#site-name, #page-name, .back-home-button,
+  .menus_item > a.site-page, #nav-right > .nav-button > a, #toggle-menu, #nav-search) {
+  color: var(--glass-ink);
+  text-shadow: none;
+}
+
+#page-header #nav > #nav-group :is(#site-name, #page-name, .back-home-button,
+  .menus_item > a.site-page, #nav-right > .nav-button > a, #toggle-menu, #nav-search):is(:hover, :focus-visible) {
+  color: var(--glass-on-active);
+  background-color: var(--glass-active);
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+/* #page-name 悬停时主题会叠加一层「回到顶部」文字（::after 白字），靠把原文
+   颜色设成与底色一致来让原文隐形。玻璃皮肤下这条路径失效，原文和「回到顶部」
+   叠印成糊字。这里不再依赖主题的隐藏套路，直接把原文文字透明化，只留 ::after。 */
+#page-header #nav > #nav-group #page-name:is(:hover, :focus-visible) {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+}
+
+#page-header #nav > #nav-group #page-name:is(:hover, :focus-visible)::after {
+  /* 主题给这层设了 top:50% + translateY(-50%)，靠它做垂直居中；
+     覆盖 inset 会同时改掉 top，导致文字冲出胶囊。只补左右方向。 */
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-indent: 0;
+  color: var(--glass-on-active) !important;
+  -webkit-text-fill-color: var(--glass-on-active) !important;
+}
+
+
+
+
+
+
+/* 左上角站点名改用内联 SVG 字标（像素风「Hello! Borling」）。
+   用 currentColor 取导航文字色，深色模式自动跟随，不需要另做一套图。 */
+#nav #site-name .title .site-logo {
+  display: block;
+  height: 22px;
+  width: auto;
+  max-width: min(46vw, 240px);
+  overflow: visible;
+}
+
+@media (max-width: 768px) {
+  #nav #site-name .title .site-logo {
+    height: 19px;
+    max-width: 52vw;
+  }
+}
+
+/* 主题在 hover 时把 .title 淡出、换成一个房子图标；换成字标后这套切换
+   会让 logo 忽隐忽现，这里让字标保持常显，只做颜色变化。 */
+#blog_name #site-name:hover .title,
+#blog_name #site-name:hover .title .site-logo {
+  opacity: 1 !important;
+}
+
+#blog_name #site-name:hover i {
+  opacity: 0 !important;
+}
+
+/* Let the theme's own icon font draw the fixed controls. An earlier revision
+   swapped these for local SVG masks, which changed the console glyph and turned
+   the mid bar into a dot; the CDN font is reliable, so use the real glyphs. */
+#nav #nav-right > label.widget i {
+  background-color: var(--glass-ink);
+}
+
+:root[data-theme="dark"] #page-header #nav #nav-right :is(.nav-button > a, #toggle-menu > a) {
+  color: var(--glass-muted);
+}
+
+:root[data-theme="dark"] #page-header #nav #nav-right :is(.nav-button > a, #toggle-menu > a):is(:hover, :focus-visible),
+:root[data-theme="dark"] #page-header #nav #nav-right #nav-totop > a {
+  color: var(--glass-on-active);
+  background-color: var(--glass-active);
+  border-radius: 999px;
+}
+
+/* The theme uses an !important mobile icon color; let each button own its state. */
+:root[data-theme="dark"] #page-header #nav #nav-right :is(.nav-button > a, #toggle-menu > a) > i {
+  color: inherit !important;
+}
+
+:root[data-theme="dark"] #nav #nav-totop > a #percent {
+  color: inherit;
+}
+
+:root[data-theme="dark"] #nav #console .button-group .console-btn-item > a.darkmode_switchbutton {
+  color: var(--glass-muted);
+  background-color: var(--glass-raised);
+}
+
+:root[data-theme="dark"] #nav #console .button-group .console-btn-item > a.darkmode_switchbutton:is(:hover, :focus-visible) {
+  color: var(--glass-on-active);
+  background-color: var(--glass-active);
+}
+
+/* The theme hides the console toggle below 769px, which strands the icon on phones.
+   Keep it visible and give it the capsule's ink so it matches its neighbours. */
+@media (max-width: 768px) {
+  #nav #nav-right > label.widget {
+    display: block !important;
+    position: relative;
+    width: 1.375rem;
+    height: 1.375rem;
+    margin-left: .5rem;
+    cursor: pointer;
+  }
+
+  #nav #nav-right > label.widget > i {
+    background-color: var(--glass-ink) !important;
+  }
+}
+
+@media (max-width: 900px) {
+  #nav > #nav-group::before {
+    inset-block: 7px;
+    background-image: linear-gradient(166deg, var(--glass-dock-color), transparent 52%);
+  }
+}
+
+/* An opaque canvas and a restrained blue cast below the top edge. */
+body:not(.read-mode) #web_bg {
+  background-color: var(--glass-canvas);
+  background-image: radial-gradient(ellipse 75% 48% at 44% 0, var(--glass-plume), transparent 100%);
+  background-repeat: no-repeat;
+}
+
+/* Existing lead modules, with opaque color instead of widening the blur. */
+#home_top #random-banner {
+  color: var(--glass-ink);
+  background-color: var(--glass-surface);
+  background-image:
+    radial-gradient(ellipse at 104% 0%, var(--glass-plume), transparent 66%),
+    linear-gradient(155deg, transparent 61%, var(--glass-raised));
+  border-color: var(--glass-line);
+  border-radius: 20px;
+  box-shadow: var(--glass-paper-shadow);
+}
+
+#home_top #random-banner:is(:hover, :focus-within) {
+  border-color: var(--glass-focus);
+  box-shadow: var(--glass-paper-shadow);
+}
+
+#home_top #random-banner #random-hover {
+  color: var(--glass-on-active);
+  background-color: var(--glass-active);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+#home_top .categoryItem a.categoryButton {
+  --glass-promo-light: #245084;
+  --glass-promo-dark: #192f57;
+  color: #fff;
+  background: linear-gradient(125deg, var(--glass-promo-light), var(--glass-promo-dark));
+  border-radius: 15px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .24), var(--glass-paper-shadow);
+}
+
+#home_top .categoryItem a.categoryButton.green {
+  --glass-promo-light: #205757;
+  --glass-promo-dark: #162f45;
+}
+
+#home_top .categoryItem a.categoryButton.red {
+  --glass-promo-light: #54447c;
+  --glass-promo-dark: #2f2b56;
+}
+
+#page-header.post-bg {
+  --anzhiyu-bar-background: #1e2f52;
+  background-color: #1e2f52;
+  background-image: radial-gradient(ellipse at 79% 3%, #425e92, transparent 68%),
+    linear-gradient(142deg, #172843, #213455 58%, #303051);
+}
+
+#page-header.post-bg #post-info :is(.post-title, .post-meta, .post-meta a) {
+  color: #f7f9ff;
+  text-shadow: 0 1px 9px #111d36;
+}
+
+#page-header #post-info .post-meta-original {
+  color: #fff;
+  background-color: #23365e;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px #aabbdf;
+  text-shadow: none;
+}
+
+/* 小结：部分小细节在移动端统一。 */
+
+/* 手机端第一张文章卡与其余卡片宽度对齐（主人 2026-12-06）。
+   主题的手机规则只写在 :not(:first-child) 上，于是每页第一篇顶满屏宽、
+   其余内缩 20px，同屏并排看非常突兀。这里把第一张补上同样的左右边距。 */
+@media screen and (max-width: 768px) {
+  #recent-posts > .recent-post-item:first-child {
+    margin: 0 20px;
+  }
+}
+
+/* Paper cards and the homepage bulletin shell share an opaque surface. */
+#blog-container > #bbTimeList,
+#content-inner #recent-posts > .recent-post-item,
+#aside-content > .card-widget:not(.anzhiyu-right-widget),
+body:not(.read-mode) #content-inner > #post {
+  background-color: var(--glass-surface);
+  border-color: var(--glass-line);
+  border-radius: 18px;
+  box-shadow: var(--glass-paper-shadow);
+}
+
+/* Override the base theme's important dark background on the shell only. */
+:root[data-theme="dark"] #blog-container > #bbTimeList {
+  background-color: var(--glass-surface) !important;
+}
+
+#content-inner #recent-posts > .recent-post-item,
+#aside-content > .card-widget:not(.anzhiyu-right-widget),
+body:not(.read-mode) #content-inner > #post {
+  color: var(--glass-ink);
+}
+
+#recent-posts > .recent-post-item :is(.post_cover, .post_cover a) {
+  background-color: var(--glass-raised);
+  background-image: var(--glass-cover);
+}
+
+#recent-posts > .recent-post-item .article-title {
+  color: var(--glass-ink);
+}
+
+#recent-posts > .recent-post-item > .recent-post-info > :is(.article-meta-wrap, .content),
+#recent-posts > .recent-post-item > .recent-post-info > .article-meta-wrap a:not(:hover) {
+  color: var(--glass-muted);
+}
+
+#recent-posts > .recent-post-item .article-title:is(:hover, :focus-visible) {
+  color: var(--glass-active);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #blog-container > #bbTimeList:hover,
+  #content-inner #recent-posts > .recent-post-item:hover {
+    border-color: var(--glass-focus);
+    box-shadow: var(--glass-paper-shadow);
+  }
+}
+
+body:not(.read-mode) #content-inner > #post #article-container :is(h1, h2, h3, h4, h5, h6):not(#CrawlerTitle) {
+  color: var(--glass-ink);
+}
+
+#post #article-container :is(h1, h2, h3, h4, h5, h6)[id] {
+  scroll-margin-top: 76px;
+}
+
+/* Small controls have their own higher contrast edge (not the decorative card edge). */
+#aside-content .card-tag-cloud a,
+#nav .console-card.tags .card-tag-cloud a,
+#sidebar .card-tag-cloud a {
+  color: var(--glass-muted);
+  background: var(--glass-raised);
+  border: 1px solid var(--glass-control-line);
+  border-radius: 999px;
+  padding-inline: .62em;
+}
+
+/* 侧栏话题胶囊收小（主人 2026-12-06）。主题给每个 <a> 写了内联
+   font-size:1.05rem，再叠 body 的 line-height:2，单颗胶囊涨到 36px 高、
+   6 颗占三行，在 350px 侧栏里显得又大又挤。用 !important 压过内联字号，
+   行高改成贴合文字，整体回到紧凑的一行半。 */
+#aside-content .card-tag-cloud a {
+  font-size: .75rem !important;
+  line-height: 1.55;
+  padding-block: .14em;
+  padding-inline: .52em;
+  margin-right: 4px;
+  margin-bottom: 5px;
+}
+
+#aside-content .card-tag-cloud a sup {
+  font-size: .7em;
+  margin-left: 1px;
+}
+
+#aside-content .card-tag-cloud a sup,
+#nav .console-card.tags .card-tag-cloud a sup,
+#sidebar .card-tag-cloud a sup {
+  opacity: 1;
+}
+
+/* The base theme pins hover text to white with !important. */
+#aside-content .card-tag-cloud a:hover {
+  color: var(--glass-on-active) !important;
+}
+
+#categoryBar > #category-bar.category-bar {
+  background: var(--glass-surface);
+  border-color: var(--glass-line);
+  border-radius: 15px;
+  box-shadow: var(--glass-paper-shadow);
+}
+
+#catalog-list {
+  min-inline-size: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+#catalog-list .catalog-list-item,
+#catalog-list .catalog-list-item > a {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+#catalog-list .catalog-list-item > a {
+  color: var(--glass-muted);
+  border-radius: 999px;
+}
+
+#categoryBar #category-bar-next {
+  color: var(--glass-ink);
+}
+
+#pagination .pagination .page-number,
+#pagination .pagination .extend:is(.prev, .next),
+#pagination .pagination #toPageText {
+  color: var(--glass-muted);
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-control-line);
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+#pagination .pagination #toPageText:focus {
+  border-color: var(--glass-focus);
+}
+
+#pagination .pagination #toPageButton {
+  background: var(--glass-active);
+  color: var(--glass-on-active);
+}
+
+#aside-content #card-toc .toc-content .toc-link {
+  color: var(--glass-muted);
+  border-radius: 10px;
+}
+
+/* One state palette, including authored class states and keyboard states. */
+#aside-content .card-tag-cloud a:is(:hover, :focus-visible),
+#nav .console-card.tags .card-tag-cloud a:is(:hover, :focus-visible),
+#sidebar .card-tag-cloud a:is(:hover, :focus-visible),
+#catalog-list .catalog-list-item:is(.select, .selected) > a,
+#catalog-list .catalog-list-item > a:is(:hover, :focus-visible, [aria-current="page"]),
+#body-wrap:has(#home_top) #catalog-list .catalog-list-item:first-child > a[href="/"],
+#pagination .pagination :is(.page-number.current, a.page-number:hover, .extend:is(.prev, .next):hover, a:focus-visible),
+#aside-content #card-toc .toc-content .toc-link:is(.active, :hover, :focus-visible) {
+  color: var(--glass-on-active);
+  background: var(--glass-active);
+  border-color: var(--glass-active);
+  box-shadow: none;
+}
+
+:is(#nav-group, #body-wrap, #footer) :is(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--glass-focus);
+  outline-offset: 2px;
+}
+
+/* The footer sits on the same paper as the page. A white slab here reads as a
+   separate tray glued under the content, so it stays transparent. */
+#footer {
+  background: transparent;
+  border-top: 0;
+  color: var(--glass-muted);
+}
+
+#footer > #footer-bar {
+  background: transparent;
+  border-top: 1px solid color-mix(in srgb, var(--glass-line) 55%, transparent);
+  color: var(--glass-muted);
+}
+
+#footer :is(#footer-wrap, #footer-bar) a {
+  color: var(--glass-muted);
+}
+
+#footer :is(#footer-wrap, #footer-bar) a:hover {
+  color: var(--glass-active);
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  #categoryBar > #category-bar.category-bar {
+    border-radius: 0;
+    box-shadow: inset 0 -1px var(--glass-line);
+  }
+
+  /* 在滚动列表与箭头之间的 16px 间隙左侧画渐隐，不遮住箭头或拦截交互。 */
+  #categoryBar > #category-bar > #catalog-bar > #catalog-list + #category-bar-next {
+    position: relative;
+  }
+
+  #categoryBar > #category-bar > #catalog-bar > #catalog-list + #category-bar-next::after {
+    position: absolute;
+    z-index: 1;
+    inset: -8px calc(100% + 16px) -8px auto;
+    width: 28px;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(to right, transparent, var(--glass-surface));
+  }
+
+  #blog-container > #bbTimeList,
+  #content-inner #recent-posts > .recent-post-item,
+  #aside-content > .card-widget:not(.anzhiyu-right-widget),
+  body:not(.read-mode) #content-inner > #post {
+    box-shadow: none;
+  }
+
+  body:not(.read-mode) #content-inner > #post {
+    /* Match the theme's narrow layout override, without changing read mode. */
+    background-color: var(--glass-surface) !important;
+    border-radius: 18px 18px 0 0;
+  }
+
+  #pagination .pagination .extend:is(.prev, .next) {
+    border-radius: 13px;
+  }
+
+  /* The right-hand controls are absolutely positioned, so they never push the
+     wordmark aside. Once "返回顶部" expands from 35px to 70px it grows leftwards
+     and lands on top of the site name (56px of overlap at 360px wide). Put the
+     group back into normal flow, let the wordmark shrink, and give the name a
+     real ellipsis — its text lives in a child .title, so clipping alone would
+     cut letters in half instead of showing "…". */
+  #nav #nav-right {
+    position: static !important;
+    right: auto !important;
+    margin-left: auto !important;
+    flex: 0 0 auto !important;
+  }
+
+  #nav #nav-group {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+
+  /* #blog_name must stay overflow:visible — the windmill dropdown
+     (.back-menu-list-groups) is an absolutely positioned child of the
+     .back-home-button inside it, and clipping the parent silently ate the panel
+     while the tap handler still fired. The wordmark is clipped by
+     #site-name/.title instead, which is where the ellipsis already lives. */
+  #nav #blog_name {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+
+  #nav #site-name {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+    display: flex !important;
+  }
+
+  #nav #site-name .title {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+    display: block !important;
+  }
+
+  /* The inline glyph before the name is decorative; dropping it on phones buys
+     the wordmark a few more characters before it has to truncate. */
+  #nav #site-name .title i {
+    display: none !important;
+  }
+}
+
+/* Guard: the windmill dropdown is an absolutely positioned child inside
+   #blog_name. Any overflow:hidden on that ancestor crops the whole panel away
+   while the tap handler still runs, so it looks like "the button does nothing".
+   Keep this outside the narrow-screen block so a later write can't reintroduce
+   the clip. */
+@media (max-width: 900px) {
+  #nav #blog_name {
+    overflow: visible !important;
+  }
+}
+
+/* Below 380px the theme's hardcoded 340px .back-menu-list no longer fits the
+   screen (its right column runs off the edge). Shrink the list to the viewport
+   AND pin each item to half the row: leaving the theme's fixed 150px items in a
+   narrower list makes them wrap into one long column, which is not the layout
+   we want. 390px and up keep the theme's original 340px two-column sizing. */
+@media (max-width: 380px) {
+  #nav .back-home-button .back-menu-list {
+    width: calc(100vw - 56px) !important;
+  }
+
+  #nav .back-home-button .back-menu-list .back-menu-item {
+    width: calc(50% - 16px) !important;
+    min-width: 0 !important;
+  }
+
+  #nav .back-home-button .back-menu-list .back-menu-item .back-menu-item-text {
+    min-width: 0;
+  }
+}
+
+/* ===== 手机端导航只留一个入口：左上风车接管右侧汉堡 ===== */
+/* 主题在窄屏才显示 #toggle-menu（三横线），点开的是 #sidebar-menus 抽屉，
+   内容和风车的下拉面板高度重合。这里把汉堡藏掉，风车点击直接开抽屉，
+   这样「显示模式」「标签云」「站点数据」这些抽屉独有的功能也都还能用。
+   汉堡元素本身必须留在 DOM：main.js 的 openMobileMenu()/refreshFn() 会给它绑事件。
+
+   开关放在 body 的 .windmill-nav 上，由 js/mobile-nav.js 挂载：
+   主题的汉堡不只在 ≤768 出现，而是在 `#nav.hide-menu`（菜单放不下）时出现，
+   窄桌面窗口也会命中，所以不能只靠媒体查询。 */
+body.windmill-nav #nav #toggle-menu,
+body.windmill-nav #nav.hide-menu #toggle-menu {
+  display: none !important;
+}
+
+/* 风车原本靠 hover 展开的下拉面板，这时会和抽屉重复出现，关掉。 */
+body.windmill-nav #nav #blog_name .back-home-button:hover .back-menu-list-groups,
+body.windmill-nav #nav #blog_name .back-home-button .back-menu-list-groups {
+  display: none !important;
+}
+
+/* 抽屉里主题还塞了一套可折叠菜单（.menus_items），和上面的分组菜单
+   （.back-menu-list-groups）是同一批链接，只留更好看的分组网格。 */
+body.windmill-nav #sidebar #sidebar-menus > .menus_items {
+  display: none !important;
+}
+
+/* 入口在左上角，抽屉就也从左侧滑出——从右边滑过来会让人以为还是那个汉堡菜单。
+   主题默认 right:-300px + .open{translate3d(-100%)}，这里反着写。 */
+body.windmill-nav #sidebar #sidebar-menus {
+  right: auto !important;
+  left: -300px !important;
+  border-left: 0 !important;
+  border-right: var(--style-border-always);
+}
+
+body.windmill-nav #sidebar #sidebar-menus.open {
+  -webkit-transform: translate3d(100%, 0, 0);
+  -moz-transform: translate3d(100%, 0, 0);
+  -o-transform: translate3d(100%, 0, 0);
+  -ms-transform: translate3d(100%, 0, 0);
+  transform: translate3d(100%, 0, 0) !important;
+}
+
+/* 风车按钮这时就是主入口，给个明确的按压反馈。 */
+body.windmill-nav #nav #blog_name .back-home-button:active {
+  background-color: var(--glass-active);
+  color: var(--glass-on-active);
+}
+
+/* A solid, uncluttered fallback for high contrast modes. */
+@media (forced-colors: active) {
+  #nav > #nav-group::before {
+    background: Canvas;
+    border-color: ButtonText;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* 站内搜索已恢复（search.xml + 弹窗 DOM），右键菜单的「站内搜索」重新可用。 */
+
+/* ===== 站内搜索（local-search）===== */
+/* 主题生成端没输出弹窗样式，这里补齐核心布局，避免点搜索无反应。 */
+#local-search .search-dialog {
+  position: fixed;
+  top: 5rem;
+  left: 50%;
+  z-index: 1001;
+  display: none;
+  margin-left: -18.75rem;
+  padding: 1.25rem;
+  width: 37.5rem;
+  max-width: calc(100vw - 2rem);
+  border-radius: 12px;
+  background: var(--anzhiyu-card-bg);
+  border: var(--style-border);
+  box-shadow: var(--anzhiyu-shadow-lightblack);
+  transition: 0.3s;
+}
+
+#local-search .search-dialog hr {
+  display: none;
+}
+
+#local-search .search-dialog .search-nav {
+  margin: 0 0 14px;
+  color: var(--anzhiyu-main);
+  font-size: 1.4em;
+  line-height: 1;
+}
+
+#local-search .search-dialog .search-nav .search-dialog-title {
+  margin-right: 10px;
+}
+
+#local-search .search-dialog .search-nav .search-close-button {
+  float: right;
+  padding: 4px 6px;
+  font-size: 1rem;
+  line-height: 1;
+  color: #858585;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease-in-out;
+}
+
+#local-search .search-dialog .search-nav .search-close-button:hover {
+  color: var(--anzhiyu-main);
+}
+
+#search-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+#local-search .search-dialog .local-search-box {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
+}
+
+#local-search .search-dialog .local-search-box input {
+  padding: 5px 14px;
+  width: 100%;
+  outline: none;
+  border: 2px solid var(--anzhiyu-main);
+  border-radius: 40px;
+  background: var(--anzhiyu-background);
+  color: var(--anzhiyu-fontcolor);
+  -webkit-appearance: none;
+}
+
+#local-search .search-dialog .search-wrap {
+  display: none;
+}
+
+#local-search .search-dialog .search-result-list {
+  overflow-y: auto;
+  max-height: calc(80vh - 130px);
+}
+
+#local-search .search-dialog .local-search__hit-item .search-keyword {
+  color: #f47466;
+  font-weight: bold;
+}
+
+#local-search .search-dialog .search-result-tags .tag-list {
+  display: inline-block;
+  padding: 2px 8px;
+  margin: 6px 6px 0 0;
+  font-size: 0.8rem;
+  border-radius: 8px;
+  border: var(--style-border);
+  color: var(--anzhiyu-fontcolor);
+}
+
+#local-search__hits-empty,
+#loading-database,
+#loading-status {
+  display: inline-block;
+}
+
+#loading-database {
+  padding: 6px 0;
+}
+
+@media screen and (max-width: 768px) {
+  #local-search .search-dialog .search-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  #local-search .search-dialog .search-nav .search-close-button {
+    float: none;
+  }
+
+  #local-search .search-dialog {
+    top: 0;
+    left: 0;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    border-radius: 0;
+    overflow-y: auto;
+  }
+
+  #local-search .search-dialog .search-result-list {
+    padding-bottom: 40px;
+    max-height: 72vh;
+  }
+}
+
+/* 首页分类频道条独占一行、铺满整行，侧栏与文章列从下一行开始。
+   仅作用于带 .p16-cross 的首页分页（index.html、page/2~4）。
+   注意：分类条成为 .layout 的直接子元素后，会命中主题的
+   `.layout > div:first-child:not(.recent-posts)`（padding 2rem 2.5rem、
+   卡片阴影），必须显式清掉，否则条会从 50px 被撑到 116px。
+   清样式不分屏宽，避免 1200px 及以下出现同一条被撑高的现象。 */
+#content-inner.layout.p16-cross > #categoryBar {
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  animation: none;
+}
+
+@media screen and (min-width: 1201px) {
+  #content-inner.layout.p16-cross {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  #content-inner.layout.p16-cross > #categoryBar {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    height: 50px;
+    margin: 0 0 18px;
+  }
+
+  #content-inner.layout.p16-cross > #categoryBar > #category-bar {
+    width: 100%;
+    margin: 0;
+  }
+
+  #content-inner.layout.p16-cross > #recent-posts {
+    flex: 0 0 auto;
+    width: calc(100% - 344px);
+    min-width: 0;
+  }
+
+  #content-inner.layout.p16-cross > #aside-content {
+    flex: 0 0 300px;
+    width: 300px;
+    margin-left: auto;
+  }
+
+  /* 侧栏被收起时，文章列占满整行 */
+  #content-inner.layout.p16-cross.hide-aside > #recent-posts {
+    width: 100%;
+  }
+}
+
