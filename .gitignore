@@ -1,0 +1,5 @@
+.env*
+.stats-refresh.log
+__pycache__/
+*.pyc
+.bak-*/
