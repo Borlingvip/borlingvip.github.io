@@ -189,64 +189,141 @@
         }
       }
       detectApple()
-    })(window)</script><style>#aside-content .card-widget#card-wechat{background:transparent}[data-theme="dark"] #aside-content .card-widget#card-wechat{background-color:transparent}</style><link rel="stylesheet" href="/css/glass.css?v=20261207.3" data-borling-glass><meta name="generator" content="Hexo 8.1.2"><style>
-#content-inner #stats-page { width:100%; max-width:900px; margin-inline:auto; padding-inline:4px; }
-.ds-hero { padding:30px 32px; margin-bottom:20px; border-radius:18px;
-  background:var(--glass-surface, #fff); box-shadow:var(--glass-paper-shadow, 0 6px 20px -16px #293e7061); }
-.ds-hero-title { font-size:26px; font-weight:700; color:var(--glass-ink, #162440); letter-spacing:.02em; }
-.ds-hero-sub { margin-top:6px; font-size:14px; color:var(--glass-muted, #425271); }
-.ds-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:12px; margin-bottom:20px; }
-.ds-grid-3 { margin-bottom:0; }
-.ds-card { padding:20px 18px; border-radius:16px; background:var(--glass-surface, #fff);
-  box-shadow:var(--glass-paper-shadow, 0 6px 20px -16px #293e7061); }
-.ds-num { font-size:30px; font-weight:700; color:var(--glass-ink, #162440); line-height:1.1; }
-.ds-label { margin-top:6px; font-size:13px; color:var(--glass-muted, #425271); }
-.ds-block { margin-bottom:20px; }
-.ds-h { font-size:16px; font-weight:700; color:var(--glass-ink, #162440); margin-bottom:14px; }
-.ds-note { margin-top:12px; font-size:12.5px; color:var(--glass-muted, #425271); }
-.ds-visit .ds-num { color:var(--glass-active, #294db1); }
-.ds-rows { list-style:none; padding:0; margin:0; }
-.ds-rows li { display:flex; align-items:center; gap:10px; padding:6px 0; font-size:13.5px; }
-.ds-k { flex-basis:82px; flex-shrink:0; color:var(--glass-muted, #425271); }
-.ds-track { flex:1; height:8px; border-radius:4px; background:var(--glass-raised, #f5f7ff); overflow:hidden; }
-.ds-track i { display:block; height:100%; border-radius:4px; background:var(--glass-active, #294db1); }
-.ds-v { flex-basis:38px; text-align:right; font-variant-numeric:tabular-nums;
-  color:var(--glass-ink, #162440); font-weight:600; }
-.ds-two { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; }
-.ds-heat { display:flex; flex-direction:column; gap:6px; }
-.ds-heat-row { display:flex; align-items:center; gap:8px; }
-.ds-heat-y { flex-basis:38px; font-size:12px; color:var(--glass-muted, #425271); }
-.ds-heat-cells { flex:1; display:grid; grid-template-columns:repeat(12, 1fr); gap:4px; }
-.ds-heat-n { flex-basis:26px; text-align:right; font-size:12px; color:var(--glass-muted, #425271); }
-.ds-cell { display:flex; align-items:center; justify-content:center; height:26px;
-  border-radius:6px; background:var(--glass-raised, #f5f7ff); font-size:11px;
-  color:var(--glass-muted, #425271); font-style:normal; }
-.ds-cell[data-lv="1"] { background:#c7d8f5; }
-.ds-cell[data-lv="2"] { background:#8fb0e8; color:#fff; }
-.ds-cell[data-lv="3"] { background:#4a76d0; color:#fff; }
-.ds-cell[data-lv="4"] { background:#294db1; color:#fff; }
-.ds-cell-h { background:transparent; font-size:11px; }
-.ds-tags { display:flex; flex-wrap:wrap; gap:8px; }
-.ds-tag { display:inline-flex; align-items:baseline; gap:4px; padding:5px 11px;
-  border-radius:999px; background:var(--glass-raised, #f5f7ff); font-size:13px;
-  color:var(--glass-muted, #425271); text-decoration:none; }
-.ds-tag:hover { color:var(--glass-active, #294db1); }
-.ds-tag sup { font-size:10.5px; opacity:.7; }
-.ds-empty { font-size:13px; color:var(--glass-muted, #425271); }
-.ds-recent { list-style:none; padding:0; margin:0; }
-.ds-recent li { display:flex; justify-content:space-between; gap:12px; padding:7px 0;
-  font-size:13.5px; border-bottom:1px solid var(--glass-line, #d4deee); }
-.ds-recent li:last-child { border-bottom:0; }
-.ds-recent a { color:var(--glass-ink, #162440); }
-.ds-recent time { color:var(--glass-muted, #425271); font-size:12.5px; flex-shrink:0; }
-@media screen and (max-width:768px) {
-  #content-inner #stats-page { padding-inline:20px; }
-  .ds-num { font-size:24px; }
-  .ds-k { flex-basis:68px; }
-  .ds-heat-cells { gap:3px; }
-  .ds-cell { height:22px; font-size:10px; }
+    })(window)</script><style>#aside-content .card-widget#card-wechat{background:transparent}[data-theme="dark"] #aside-content .card-widget#card-wechat{background-color:transparent}</style><link rel="stylesheet" href="/css/glass.css?v=20261207.3" data-borling-glass><meta name="generator" content="Hexo 8.1.2"><script src="/js/status-dot.js?v=20261207.2" data-borling-status-dot defer></script><style>
+/* ---- 数据统计页 /stats/ ---- */
+#content-inner #stats-page {
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+  padding-inline: 4px;
 }
-</style><script src="/js/status-dot.js?v=20261207.2" data-borling-status-dot defer></script></head><body data-type="anzhiyu"><div id="web_bg"></div><div id="an_music_bg"></div><div id="loading-box" onclick="document.getElementById(&quot;loading-box&quot;).classList.add(&quot;loaded&quot;)"><div class="loading-bg"><img class="loading-img nolazyload" alt="加载头像" src="https://oss.borling.daydayupup.com/avatar/loading.png"/><div class="loading-image-dot"></div></div></div><script>const preloader = {
+
+.ds-hero {
+  padding: 30px 32px;
+  margin-bottom: 20px;
+  border-radius: 18px;
+  background: var(--glass-surface);
+  box-shadow: var(--glass-paper-shadow);
+}
+.ds-hero-title { font-size: 26px; font-weight: 700; color: var(--glass-ink); letter-spacing: .02em; }
+.ds-hero-sub { margin-top: 6px; font-size: 14px; color: var(--glass-muted); }
+
+.ds-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.ds-grid .ds-card { padding: 22px 24px; text-align: center; }
+.ds-num { font-size: 30px; font-weight: 700; color: var(--glass-ink); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.ds-label { margin-top: 6px; font-size: 13px; color: var(--glass-muted); }
+
+/* 访客区：三列，卡片内再套一层卡，去掉多余阴影和底色 */
+.ds-grid-3 { grid-template-columns: repeat(3, 1fr); margin-bottom: 0; }
+.ds-visit .ds-card { background: var(--glass-raised); box-shadow: none; }
+.ds-note { margin-top: 14px; font-size: 12px; line-height: 1.7; color: var(--glass-muted); opacity: .85; }
+
+/* Cloudflare 趋势区 */
+.cf-sub { margin-left: 10px; font-size: 12px; font-weight: 400; color: var(--glass-muted); }
+.cf-line { display: block; width: 100%; height: auto; max-height: 300px; overflow: visible; }
+.cf-k { flex-basis: 118px; font-size: 12px; }
+.cf-grid { stroke: color-mix(in srgb, var(--glass-ink) 9%, transparent); stroke-width: 1; }
+.cf-tick { font-size: 11px; fill: color-mix(in srgb, var(--glass-ink) 60%, transparent); font-variant-numeric: tabular-nums; }
+.cf-dot { fill: var(--glass-active); stroke: var(--glass-paper, #fff); stroke-width: 1.5; }
+.cf-dot-s { stroke-width: 1; opacity: .75; }
+.cf-dot-peak { fill: none; stroke: var(--glass-active); stroke-width: 1.5; opacity: .55; }
+.cf-lab { font-size: 12px; font-weight: 600; fill: var(--glass-ink); font-variant-numeric: tabular-nums; }
+.cf-legend { display: flex; align-items: center; gap: 6px; margin: -8px 0 10px; font-size: 12px; color: var(--glass-muted); }
+.cf-legend i { display: block; width: 14px; height: 3px; border-radius: 2px; background: var(--glass-active); }
+.cf-note { margin-top: 6px; font-size: 12px; color: var(--glass-muted); opacity: .85; }
+.cf-empty {
+  padding: 34px 0; text-align: center; font-size: 13px; color: var(--glass-muted);
+  border-radius: 12px; background: color-mix(in srgb, var(--glass-ink) 4%, transparent);
+}
+
+@media screen and (max-width: 768px) {
+  .cf-line { max-height: 220px; }
+  .cf-tick { font-size: 13px; }
+  .cf-lab { font-size: 13px; }
+}
+
+.ds-card {
+  border-radius: 18px;
+  background: var(--glass-surface);
+  box-shadow: var(--glass-paper-shadow);
+}
+.ds-block { padding: 24px 26px; margin-bottom: 20px; }
+.ds-h { font-size: 16px; font-weight: 700; color: var(--glass-ink); margin-bottom: 18px; }
+
+/* 发文热度网格 */
+.ds-heat { display: flex; flex-direction: column; gap: 5px; }
+.ds-heat-row { display: flex; align-items: center; gap: 10px; }
+.ds-heat-y { flex: 0 0 34px; font-size: 12px; color: var(--glass-muted); font-variant-numeric: tabular-nums; }
+.ds-heat-cells { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; flex: 1; }
+.ds-heat-n { flex: 0 0 24px; text-align: right; font-size: 12px; color: var(--glass-muted); font-variant-numeric: tabular-nums; }
+.ds-heat-head .ds-heat-cells .ds-cell-h { font-size: 10px; color: var(--glass-muted); text-align: center; font-style: normal; }
+.ds-cell {
+  display: flex; align-items: center; justify-content: center;
+  height: 26px; border-radius: 6px; font-style: normal;
+  font-size: 11px; color: var(--glass-muted); font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--glass-ink) 6%, transparent);
+}
+.ds-cell[data-lv="1"] { background: color-mix(in srgb, var(--glass-active) 22%, transparent); color: var(--glass-ink); }
+.ds-cell[data-lv="2"] { background: color-mix(in srgb, var(--glass-active) 42%, transparent); color: var(--glass-ink); }
+.ds-cell[data-lv="3"] { background: color-mix(in srgb, var(--glass-active) 68%, transparent); color: #fff; }
+.ds-cell[data-lv="4"] { background: var(--glass-active); color: #fff; }
+
+/* 条形行 */
+.ds-rows { list-style: none; margin: 0; padding: 0; }
+.ds-rows li { display: flex; align-items: center; gap: 12px; padding: 7px 0; }
+.ds-k { flex: 0 0 88px; font-size: 13px; color: var(--glass-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-track { flex: 1; height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--glass-ink) 8%, transparent); overflow: hidden; }
+.ds-track > i { display: block; height: 100%; border-radius: 999px; background: var(--glass-active); }
+.ds-v { flex: 0 0 28px; text-align: right; font-size: 12px; color: var(--glass-muted); font-variant-numeric: tabular-nums; }
+
+.ds-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.ds-two .ds-block { margin-bottom: 20px; }
+
+.ds-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.ds-tag {
+  padding: 4px 12px;
+  font-size: 12px;
+  border-radius: 999px;
+  color: var(--glass-muted);
+  background: var(--glass-raised);
+  border: 1px solid var(--glass-control-line);
+}
+.ds-tag sup { margin-left: 1px; font-size: .72em; opacity: .7; }
+.ds-empty { font-size: 13px; color: var(--glass-muted); }
+
+.ds-recent { list-style: none; margin: 0; padding: 0; }
+.ds-recent li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--glass-line); }
+.ds-recent li:last-child { border-bottom: 0; }
+.ds-recent a { font-size: 14px; color: var(--glass-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-recent time { flex: 0 0 auto; font-size: 12px; color: var(--glass-muted); }
+
+@media screen and (max-width: 768px) {
+  .ds-grid { grid-template-columns: repeat(2, 1fr); }
+  .ds-grid-3 { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .ds-visit .ds-num { font-size: 19px; }
+  .ds-visit .ds-label { font-size: 11px; }
+  .ds-two { grid-template-columns: 1fr; }
+  .ds-hero { padding: 22px 20px; }
+  .ds-block { padding: 18px 16px; }
+  .ds-num { font-size: 24px; }
+  .ds-k { flex-basis: 68px; }
+}
+
+/* 手机端统计页与其它页保持同样的 20px 左右留白 */
+@media screen and (max-width: 768px) {
+  #content-inner #stats-page { padding-inline: 20px; }
+  .ds-heat-row { gap: 6px; }
+  .ds-heat-cells { gap: 3px; }
+  .ds-cell { height: 22px; font-size: 10px; border-radius: 5px; }
+  .ds-heat-y { flex-basis: 28px; font-size: 11px; }
+  .ds-heat-n { flex-basis: 18px; font-size: 11px; }
+}
+</style></head><body data-type="anzhiyu"><div id="web_bg"></div><div id="an_music_bg"></div><div id="loading-box" onclick="document.getElementById(&quot;loading-box&quot;).classList.add(&quot;loaded&quot;)"><div class="loading-bg"><img class="loading-img nolazyload" alt="加载头像" src="https://oss.borling.daydayupup.com/avatar/loading.png"/><div class="loading-image-dot"></div></div></div><script>const preloader = {
   endLoading: () => {
     document.getElementById('loading-box').classList.add("loaded");
   },
@@ -268,6 +345,7 @@ if (true) {
       <div class="ds-hero-title">数据统计</div>
       <div class="ds-hero-sub">2020-01-01 — 2026-12-07　·　共 33 篇文章</div>
     </div>
+
     <div class="ds-grid">
       <div class="ds-card"><div class="ds-num">33</div><div class="ds-label">文章总数</div></div>
       <div class="ds-card"><div class="ds-num">10</div><div class="ds-label">分类</div></div>
@@ -282,36 +360,83 @@ if (true) {
         <div class="ds-card"><div class="ds-num ds-bsz" id="busuanzi_value_site_pv">—</div><div class="ds-label">总浏览量</div></div>
         <div class="ds-card"><div class="ds-num ds-bsz" id="busuanzi_value_page_pv">—</div><div class="ds-label">本页浏览</div></div>
       </div>
-      <div class="ds-note">由不蒜子统计。之前的历史访问没有记录，无法补算。</div>
+      <div class="ds-note">
+        由不蒜子统计，从 <span id="bz-since">2026-12-06</span> 起累计。之前的历史访问没有记录，无法补算。
+      </div>
     </div>
 
     
     <div class="ds-card ds-block" id="cf-block">
-      <div class="ds-h">访问趋势</div>
-      <div class="ds-note" style="margin-top:0">
-        Cloudflare 已接入并在记录，但趋势数据还没拉到。配置 API Token 后这里会显示
-        近 30 天曲线、热门页面、来源和地区。
+      <div class="ds-h">访问趋势
+        <span class="cf-sub">近 30 天 · 浏览 276 · 访问 265 · 折线为每日浏览</span>
       </div>
+      
+    <svg class="cf-line" viewBox="0 0 860 260" preserveAspectRatio="xMidYMid meet"
+         role="img" aria-label="近 15 天浏览趋势">
+      <defs>
+        <linearGradient id="cfGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--glass-active)" stop-opacity=".26"/>
+          <stop offset="100%" stop-color="var(--glass-active)" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <line x1="52" y1="226.0" x2="842" y2="226.0" class="cf-grid"/><text x="42" y="229.5" text-anchor="end" class="cf-tick">0</text><line x1="52" y1="175.0" x2="842" y2="175.0" class="cf-grid"/><text x="42" y="178.5" text-anchor="end" class="cf-tick">25</text><line x1="52" y1="124.0" x2="842" y2="124.0" class="cf-grid"/><text x="42" y="127.5" text-anchor="end" class="cf-tick">50</text><line x1="52" y1="73.0" x2="842" y2="73.0" class="cf-grid"/><text x="42" y="76.5" text-anchor="end" class="cf-tick">75</text><line x1="52" y1="22.0" x2="842" y2="22.0" class="cf-grid"/><text x="42" y="25.5" text-anchor="end" class="cf-tick">100</text>
+      <path d="M 52.00,226.00 C 70.81,226.00 89.62,226.00 108.43,226.00 C 127.24,226.00 146.05,83.20 164.86,83.20 C 183.67,83.20 202.48,185.20 221.29,185.20 C 240.10,185.20 258.90,124.00 277.71,124.00 C 296.52,124.00 315.33,205.60 334.14,205.60 C 352.95,205.60 371.76,191.32 390.57,191.32 C 409.38,191.32 428.19,205.60 447.00,209.68 C 465.81,213.76 484.62,215.80 503.43,215.80 C 522.24,215.80 541.05,189.28 559.86,189.28 C 578.67,189.28 597.48,195.40 616.29,195.40 C 635.10,195.40 653.90,192.68 672.71,191.32 C 691.52,189.96 710.33,190.30 729.14,187.24 C 747.95,184.18 766.76,172.96 785.57,172.96 C 804.38,172.96 823.19,206.96 842.00,223.96 L 842.00,226.00 L 52.00,226.00 Z" fill="url(#cfGrad)"/>
+      <path d="M 52.00,226.00 C 70.81,226.00 89.62,226.00 108.43,226.00 C 127.24,226.00 146.05,83.20 164.86,83.20 C 183.67,83.20 202.48,185.20 221.29,185.20 C 240.10,185.20 258.90,124.00 277.71,124.00 C 296.52,124.00 315.33,205.60 334.14,205.60 C 352.95,205.60 371.76,191.32 390.57,191.32 C 409.38,191.32 428.19,205.60 447.00,209.68 C 465.81,213.76 484.62,215.80 503.43,215.80 C 522.24,215.80 541.05,189.28 559.86,189.28 C 578.67,189.28 597.48,195.40 616.29,195.40 C 635.10,195.40 653.90,192.68 672.71,191.32 C 691.52,189.96 710.33,190.30 729.14,187.24 C 747.95,184.18 766.76,172.96 785.57,172.96 C 804.38,172.96 823.19,206.96 842.00,223.96" fill="none" stroke="var(--glass-active)" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="164.86" cy="83.20" r="2.1" class="cf-dot cf-dot-s"/><circle cx="221.29" cy="185.20" r="2.1" class="cf-dot cf-dot-s"/><circle cx="277.71" cy="124.00" r="2.1" class="cf-dot cf-dot-s"/><circle cx="334.14" cy="205.60" r="2.1" class="cf-dot cf-dot-s"/><circle cx="390.57" cy="191.32" r="2.1" class="cf-dot cf-dot-s"/><circle cx="447.00" cy="209.68" r="2.1" class="cf-dot cf-dot-s"/><circle cx="503.43" cy="215.80" r="2.1" class="cf-dot cf-dot-s"/><circle cx="559.86" cy="189.28" r="2.1" class="cf-dot cf-dot-s"/><circle cx="616.29" cy="195.40" r="2.1" class="cf-dot cf-dot-s"/><circle cx="672.71" cy="191.32" r="2.1" class="cf-dot cf-dot-s"/><circle cx="729.14" cy="187.24" r="2.1" class="cf-dot cf-dot-s"/><circle cx="785.57" cy="172.96" r="2.1" class="cf-dot cf-dot-s"/><circle cx="842.00" cy="223.96" r="2.1" class="cf-dot cf-dot-s"/><circle cx="842.00" cy="223.96" r="4" class="cf-dot"/><text x="842.00" y="211.96" text-anchor="end" class="cf-lab">1</text><circle cx="164.86" cy="83.20" r="3.5" class="cf-dot cf-dot-peak"/><text x="164.86" y="73.20" text-anchor="middle" class="cf-lab cf-lab-peak">70</text><circle cx="52.00" cy="226.00" r="10" fill="transparent"><title>2026-12-05　浏览 0　访问 0</title></circle><circle cx="108.43" cy="226.00" r="10" fill="transparent"><title>2026-12-06　浏览 0　访问 0</title></circle><circle cx="164.86" cy="83.20" r="10" fill="transparent"><title>2026-12-07　浏览 70　访问 60</title></circle><circle cx="221.29" cy="185.20" r="10" fill="transparent"><title>2026-12-08　浏览 20　访问 20</title></circle><circle cx="277.71" cy="124.00" r="10" fill="transparent"><title>2026-12-09　浏览 50　访问 50</title></circle><circle cx="334.14" cy="205.60" r="10" fill="transparent"><title>2026-12-10　浏览 10　访问 10</title></circle><circle cx="390.57" cy="191.32" r="10" fill="transparent"><title>2026-12-11　浏览 17　访问 17</title></circle><circle cx="447.00" cy="209.68" r="10" fill="transparent"><title>2026-12-12　浏览 8　访问 8</title></circle><circle cx="503.43" cy="215.80" r="10" fill="transparent"><title>2026-12-13　浏览 5　访问 5</title></circle><circle cx="559.86" cy="189.28" r="10" fill="transparent"><title>2026-12-14　浏览 18　访问 18</title></circle><circle cx="616.29" cy="195.40" r="10" fill="transparent"><title>2026-12-15　浏览 15　访问 15</title></circle><circle cx="672.71" cy="191.32" r="10" fill="transparent"><title>2026-12-16　浏览 17　访问 17</title></circle><circle cx="729.14" cy="187.24" r="10" fill="transparent"><title>2026-12-17　浏览 19　访问 18</title></circle><circle cx="785.57" cy="172.96" r="10" fill="transparent"><title>2026-12-18　浏览 26　访问 26</title></circle><circle cx="842.00" cy="223.96" r="10" fill="transparent"><title>2026-12-19　浏览 1　访问 1</title></circle>
+      <text x="52.00" y="248" text-anchor="start" class="cf-tick">12-05</text><text x="277.71" y="248" text-anchor="middle" class="cf-tick">12-09</text><text x="447.00" y="248" text-anchor="middle" class="cf-tick">12-12</text><text x="616.29" y="248" text-anchor="middle" class="cf-tick">12-15</text><text x="842.00" y="248" text-anchor="end" class="cf-tick">12-19</text>
+    </svg><div class="cf-note">前面 15 天还没开始记录，已省略。</div>
+    </div>
+
+    <div class="ds-two">
+      <div class="ds-card ds-block">
+        <div class="ds-h">热门页面</div>
+        <ul class="ds-rows"><li><span class="ds-k cf-k" title="/">/</span><span class="ds-track"><i style="width:100%"></i></span><span class="ds-v">74</span></li><li><span class="ds-k cf-k" title="/posts/25799/">/posts/25799/</span><span class="ds-track"><i style="width:35%"></i></span><span class="ds-v">26</span></li><li><span class="ds-k cf-k" title="/stats/">/stats/</span><span class="ds-track"><i style="width:28%"></i></span><span class="ds-v">21</span></li><li><span class="ds-k cf-k" title="/categories/%E8%AE%B0%E5%BD%95/">/categories/%E8%AE%B0%E5%BD%95/</span><span class="ds-track"><i style="width:18%"></i></span><span class="ds-v">13</span></li><li><span class="ds-k cf-k" title="/categories/%E8%BF%90%E5%8A%A8%E6%97%A5%E8%AE%B0/">/categories/%E8%BF%90%E5%8A%A8%E6%97%A5%E8…</span><span class="ds-track"><i style="width:15%"></i></span><span class="ds-v">11</span></li><li><span class="ds-k cf-k" title="/categories/">/categories/</span><span class="ds-track"><i style="width:14%"></i></span><span class="ds-v">10</span></li></ul>
+      </div>
+      <div class="ds-card ds-block">
+        <div class="ds-h">访问来源</div>
+        <ul class="ds-rows"><li><span class="ds-k cf-k" title="直接访问">直接访问</span><span class="ds-track"><i style="width:100%"></i></span><span class="ds-v">261</span></li><li><span class="ds-k cf-k" title="borling.daydayupup.com">borling.daydayupup.com</span><span class="ds-track"><i style="width:4%"></i></span><span class="ds-v">11</span></li><li><span class="ds-k cf-k" title="oss.borling.daydayupup.com">oss.borling.daydayupup.com</span><span class="ds-track"><i style="width:1%"></i></span><span class="ds-v">3</span></li><li><span class="ds-k cf-k" title="bimoji.cn">bimoji.cn</span><span class="ds-track"><i style="width:0%"></i></span><span class="ds-v">1</span></li></ul>
+      </div>
+    </div>
+
+    <div class="ds-card ds-block">
+      <div class="ds-h">访问地区</div>
+      <ul class="ds-rows"><li><span class="ds-k cf-k" title="CN">CN</span><span class="ds-track"><i style="width:100%"></i></span><span class="ds-v">198</span></li><li><span class="ds-k cf-k" title="US">US</span><span class="ds-track"><i style="width:33%"></i></span><span class="ds-v">65</span></li><li><span class="ds-k cf-k" title="SG">SG</span><span class="ds-track"><i style="width:5%"></i></span><span class="ds-v">9</span></li><li><span class="ds-k cf-k" title="HK">HK</span><span class="ds-track"><i style="width:2%"></i></span><span class="ds-v">3</span></li><li><span class="ds-k cf-k" title="FR">FR</span><span class="ds-track"><i style="width:1%"></i></span><span class="ds-v">1</span></li></ul>
+      <div class="ds-note">数据来自 Cloudflare Web Analytics，更新于 2026-12-19 02:11 UTC</div>
     </div>
 
     <div class="ds-card ds-block">
       <div class="ds-h">发文热度</div>
       <div class="ds-heat">
         <div class="ds-heat-row ds-heat-head">
-          <span class="ds-heat-y"></span><span class="ds-heat-cells"><i class="ds-cell ds-cell-h">1</i><i class="ds-cell ds-cell-h">2</i><i class="ds-cell ds-cell-h">3</i><i class="ds-cell ds-cell-h">4</i><i class="ds-cell ds-cell-h">5</i><i class="ds-cell ds-cell-h">6</i><i class="ds-cell ds-cell-h">7</i><i class="ds-cell ds-cell-h">8</i><i class="ds-cell ds-cell-h">9</i><i class="ds-cell ds-cell-h">10</i><i class="ds-cell ds-cell-h">11</i><i class="ds-cell ds-cell-h">12</i></span><span class="ds-heat-n">篇</span>
+          <span class="ds-heat-y"></span>
+          <span class="ds-heat-cells"><i class="ds-cell ds-cell-h">1</i><i class="ds-cell ds-cell-h">2</i><i class="ds-cell ds-cell-h">3</i><i class="ds-cell ds-cell-h">4</i><i class="ds-cell ds-cell-h">5</i><i class="ds-cell ds-cell-h">6</i><i class="ds-cell ds-cell-h">7</i><i class="ds-cell ds-cell-h">8</i><i class="ds-cell ds-cell-h">9</i><i class="ds-cell ds-cell-h">10</i><i class="ds-cell ds-cell-h">11</i><i class="ds-cell ds-cell-h">12</i></span>
+          <span class="ds-heat-n">篇</span>
         </div>
         <div class="ds-heat-row"><span class="ds-heat-y">2026</span><span class="ds-heat-cells"><i class="ds-cell" data-lv="0" title="2026-01　0 篇"></i><i class="ds-cell" data-lv="0" title="2026-02　0 篇"></i><i class="ds-cell" data-lv="0" title="2026-03　0 篇"></i><i class="ds-cell" data-lv="0" title="2026-04　0 篇"></i><i class="ds-cell" data-lv="0" title="2026-05　0 篇"></i><i class="ds-cell" data-lv="0" title="2026-06　0 篇"></i><i class="ds-cell" data-lv="0" title="2026-07　0 篇"></i><i class="ds-cell" data-lv="0" title="2026-08　0 篇"></i><i class="ds-cell" data-lv="0" title="2026-09　0 篇"></i><i class="ds-cell" data-lv="1" title="2026-10　1 篇">1</i><i class="ds-cell" data-lv="0" title="2026-11　0 篇"></i><i class="ds-cell" data-lv="1" title="2026-12　1 篇">1</i></span><span class="ds-heat-n">2</span></div><div class="ds-heat-row"><span class="ds-heat-y">2025</span><span class="ds-heat-cells"><i class="ds-cell" data-lv="4" title="2025-01　4 篇">4</i><i class="ds-cell" data-lv="3" title="2025-02　3 篇">3</i><i class="ds-cell" data-lv="0" title="2025-03　0 篇"></i><i class="ds-cell" data-lv="0" title="2025-04　0 篇"></i><i class="ds-cell" data-lv="1" title="2025-05　1 篇">1</i><i class="ds-cell" data-lv="1" title="2025-06　1 篇">1</i><i class="ds-cell" data-lv="3" title="2025-07　3 篇">3</i><i class="ds-cell" data-lv="3" title="2025-08　3 篇">3</i><i class="ds-cell" data-lv="1" title="2025-09　1 篇">1</i><i class="ds-cell" data-lv="0" title="2025-10　0 篇"></i><i class="ds-cell" data-lv="1" title="2025-11　1 篇">1</i><i class="ds-cell" data-lv="1" title="2025-12　1 篇">1</i></span><span class="ds-heat-n">18</span></div><div class="ds-heat-row"><span class="ds-heat-y">2024</span><span class="ds-heat-cells"><i class="ds-cell" data-lv="0" title="2024-01　0 篇"></i><i class="ds-cell" data-lv="0" title="2024-02　0 篇"></i><i class="ds-cell" data-lv="0" title="2024-03　0 篇"></i><i class="ds-cell" data-lv="0" title="2024-04　0 篇"></i><i class="ds-cell" data-lv="0" title="2024-05　0 篇"></i><i class="ds-cell" data-lv="0" title="2024-06　0 篇"></i><i class="ds-cell" data-lv="1" title="2024-07　1 篇">1</i><i class="ds-cell" data-lv="3" title="2024-08　3 篇">3</i><i class="ds-cell" data-lv="0" title="2024-09　0 篇"></i><i class="ds-cell" data-lv="0" title="2024-10　0 篇"></i><i class="ds-cell" data-lv="0" title="2024-11　0 篇"></i><i class="ds-cell" data-lv="1" title="2024-12　1 篇">1</i></span><span class="ds-heat-n">5</span></div><div class="ds-heat-row"><span class="ds-heat-y">2023</span><span class="ds-heat-cells"><i class="ds-cell" data-lv="0" title="2023-01　0 篇"></i><i class="ds-cell" data-lv="0" title="2023-02　0 篇"></i><i class="ds-cell" data-lv="0" title="2023-03　0 篇"></i><i class="ds-cell" data-lv="0" title="2023-04　0 篇"></i><i class="ds-cell" data-lv="0" title="2023-05　0 篇"></i><i class="ds-cell" data-lv="0" title="2023-06　0 篇"></i><i class="ds-cell" data-lv="1" title="2023-07　1 篇">1</i><i class="ds-cell" data-lv="0" title="2023-08　0 篇"></i><i class="ds-cell" data-lv="0" title="2023-09　0 篇"></i><i class="ds-cell" data-lv="0" title="2023-10　0 篇"></i><i class="ds-cell" data-lv="0" title="2023-11　0 篇"></i><i class="ds-cell" data-lv="0" title="2023-12　0 篇"></i></span><span class="ds-heat-n">1</span></div><div class="ds-heat-row"><span class="ds-heat-y">2022</span><span class="ds-heat-cells"><i class="ds-cell" data-lv="0" title="2022-01　0 篇"></i><i class="ds-cell" data-lv="0" title="2022-02　0 篇"></i><i class="ds-cell" data-lv="0" title="2022-03　0 篇"></i><i class="ds-cell" data-lv="1" title="2022-04　1 篇">1</i><i class="ds-cell" data-lv="0" title="2022-05　0 篇"></i><i class="ds-cell" data-lv="0" title="2022-06　0 篇"></i><i class="ds-cell" data-lv="0" title="2022-07　0 篇"></i><i class="ds-cell" data-lv="0" title="2022-08　0 篇"></i><i class="ds-cell" data-lv="3" title="2022-09　3 篇">3</i><i class="ds-cell" data-lv="0" title="2022-10　0 篇"></i><i class="ds-cell" data-lv="0" title="2022-11　0 篇"></i><i class="ds-cell" data-lv="0" title="2022-12　0 篇"></i></span><span class="ds-heat-n">4</span></div><div class="ds-heat-row"><span class="ds-heat-y">2021</span><span class="ds-heat-cells"><i class="ds-cell" data-lv="0" title="2021-01　0 篇"></i><i class="ds-cell" data-lv="0" title="2021-02　0 篇"></i><i class="ds-cell" data-lv="0" title="2021-03　0 篇"></i><i class="ds-cell" data-lv="0" title="2021-04　0 篇"></i><i class="ds-cell" data-lv="0" title="2021-05　0 篇"></i><i class="ds-cell" data-lv="0" title="2021-06　0 篇"></i><i class="ds-cell" data-lv="1" title="2021-07　1 篇">1</i><i class="ds-cell" data-lv="0" title="2021-08　0 篇"></i><i class="ds-cell" data-lv="0" title="2021-09　0 篇"></i><i class="ds-cell" data-lv="0" title="2021-10　0 篇"></i><i class="ds-cell" data-lv="0" title="2021-11　0 篇"></i><i class="ds-cell" data-lv="0" title="2021-12　0 篇"></i></span><span class="ds-heat-n">1</span></div><div class="ds-heat-row"><span class="ds-heat-y">2020</span><span class="ds-heat-cells"><i class="ds-cell" data-lv="2" title="2020-01　2 篇">2</i><i class="ds-cell" data-lv="0" title="2020-02　0 篇"></i><i class="ds-cell" data-lv="0" title="2020-03　0 篇"></i><i class="ds-cell" data-lv="0" title="2020-04　0 篇"></i><i class="ds-cell" data-lv="0" title="2020-05　0 篇"></i><i class="ds-cell" data-lv="0" title="2020-06　0 篇"></i><i class="ds-cell" data-lv="0" title="2020-07　0 篇"></i><i class="ds-cell" data-lv="0" title="2020-08　0 篇"></i><i class="ds-cell" data-lv="0" title="2020-09　0 篇"></i><i class="ds-cell" data-lv="0" title="2020-10　0 篇"></i><i class="ds-cell" data-lv="0" title="2020-11　0 篇"></i><i class="ds-cell" data-lv="0" title="2020-12　0 篇"></i></span><span class="ds-heat-n">2</span></div>
       </div>
     </div>
 
     <div class="ds-two">
-      <div class="ds-card ds-block"><div class="ds-h">按年份</div><ul class="ds-rows"><li><span class="ds-k">2026</span><span class="ds-track"><i style="width:11%"></i></span><span class="ds-v">2</span></li><li><span class="ds-k">2025</span><span class="ds-track"><i style="width:100%"></i></span><span class="ds-v">18</span></li><li><span class="ds-k">2024</span><span class="ds-track"><i style="width:28%"></i></span><span class="ds-v">5</span></li><li><span class="ds-k">2023</span><span class="ds-track"><i style="width:6%"></i></span><span class="ds-v">1</span></li><li><span class="ds-k">2022</span><span class="ds-track"><i style="width:22%"></i></span><span class="ds-v">4</span></li><li><span class="ds-k">2021</span><span class="ds-track"><i style="width:6%"></i></span><span class="ds-v">1</span></li><li><span class="ds-k">2020</span><span class="ds-track"><i style="width:11%"></i></span><span class="ds-v">2</span></li></ul></div>
-      <div class="ds-card ds-block"><div class="ds-h">分类占比</div><ul class="ds-rows"><li><span class="ds-k">分享</span><span class="ds-track"><i style="width:100%"></i></span><span class="ds-v">20</span></li><li><span class="ds-k">日常</span><span class="ds-track"><i style="width:80%"></i></span><span class="ds-v">16</span></li><li><span class="ds-k">记录</span><span class="ds-track"><i style="width:60%"></i></span><span class="ds-v">12</span></li><li><span class="ds-k">旅行</span><span class="ds-track"><i style="width:30%"></i></span><span class="ds-v">6</span></li><li><span class="ds-k">技术相关</span><span class="ds-track"><i style="width:20%"></i></span><span class="ds-v">4</span></li><li><span class="ds-k">公告</span><span class="ds-track"><i style="width:15%"></i></span><span class="ds-v">3</span></li><li><span class="ds-k">运动日记</span><span class="ds-track"><i style="width:10%"></i></span><span class="ds-v">2</span></li><li><span class="ds-k">运动</span><span class="ds-track"><i style="width:5%"></i></span><span class="ds-v">1</span></li><li><span class="ds-k">技术</span><span class="ds-track"><i style="width:5%"></i></span><span class="ds-v">1</span></li><li><span class="ds-k">文案</span><span class="ds-track"><i style="width:5%"></i></span><span class="ds-v">1</span></li></ul></div>
+      <div class="ds-card ds-block">
+        <div class="ds-h">按年份</div>
+        <ul class="ds-rows"><li><span class="ds-k">2026</span><span class="ds-track"><i style="width:11%"></i></span><span class="ds-v">2</span></li><li><span class="ds-k">2025</span><span class="ds-track"><i style="width:100%"></i></span><span class="ds-v">18</span></li><li><span class="ds-k">2024</span><span class="ds-track"><i style="width:28%"></i></span><span class="ds-v">5</span></li><li><span class="ds-k">2023</span><span class="ds-track"><i style="width:6%"></i></span><span class="ds-v">1</span></li><li><span class="ds-k">2022</span><span class="ds-track"><i style="width:22%"></i></span><span class="ds-v">4</span></li><li><span class="ds-k">2021</span><span class="ds-track"><i style="width:6%"></i></span><span class="ds-v">1</span></li><li><span class="ds-k">2020</span><span class="ds-track"><i style="width:11%"></i></span><span class="ds-v">2</span></li></ul>
+      </div>
+      <div class="ds-card ds-block">
+        <div class="ds-h">分类占比</div>
+        <ul class="ds-rows"><li><span class="ds-k">日常</span><span class="ds-track"><i style="width:100%"></i></span><span class="ds-v">10</span></li><li><span class="ds-k">记录</span><span class="ds-track"><i style="width:100%"></i></span><span class="ds-v">10</span></li><li><span class="ds-k">分享</span><span class="ds-track"><i style="width:100%"></i></span><span class="ds-v">10</span></li><li><span class="ds-k">旅行</span><span class="ds-track"><i style="width:60%"></i></span><span class="ds-v">6</span></li><li><span class="ds-k">技术相关</span><span class="ds-track"><i style="width:40%"></i></span><span class="ds-v">4</span></li><li><span class="ds-k">公告</span><span class="ds-track"><i style="width:30%"></i></span><span class="ds-v">3</span></li><li><span class="ds-k">运动日记</span><span class="ds-track"><i style="width:20%"></i></span><span class="ds-v">2</span></li><li><span class="ds-k">文案</span><span class="ds-track"><i style="width:10%"></i></span><span class="ds-v">1</span></li><li><span class="ds-k">运动</span><span class="ds-track"><i style="width:10%"></i></span><span class="ds-v">1</span></li><li><span class="ds-k">技术</span><span class="ds-track"><i style="width:10%"></i></span><span class="ds-v">1</span></li></ul>
+      </div>
     </div>
 
-    <div class="ds-card ds-block"><div class="ds-h">标签</div><div class="ds-tags"><a class="ds-tag" href="/tags/Hexo/">Hexo<sup>1</sup></a><a class="ds-tag" href="/tags/Tag-Plugins/">Tag-Plugins<sup>1</sup></a><a class="ds-tag" href="/tags/小米18Pro/">小米18Pro<sup>1</sup></a><a class="ds-tag" href="/tags/手机/">手机<sup>1</sup></a><a class="ds-tag" href="/tags/背屏/">背屏<sup>1</sup></a><a class="ds-tag" href="/tags/记录/">记录<sup>1</sup></a></div></div>
+    <div class="ds-card ds-block">
+      <div class="ds-h">标签</div>
+      <div class="ds-tags"><a class="ds-tag" href="/tags/Tag-Plugins/">Tag-Plugins<sup>1</sup></a><a class="ds-tag" href="/tags/Hexo/">Hexo<sup>1</sup></a><a class="ds-tag" href="/tags/手机/">手机<sup>1</sup></a><a class="ds-tag" href="/tags/记录/">记录<sup>1</sup></a><a class="ds-tag" href="/tags/小米18Pro/">小米18Pro<sup>1</sup></a><a class="ds-tag" href="/tags/背屏/">背屏<sup>1</sup></a></div>
+    </div>
 
-    <div class="ds-card ds-block"><div class="ds-h">最近更新</div><ul class="ds-recent"><li><a href="/posts/25799/">把走过的地方，画成一张能筛选的地图</a><time>2026-12-07</time></li><li><a href="/posts/56549/">背屏、像素小人和三次换机</a><time>2026-10-26</time></li><li><a href="/posts/20251231/">我的2025年总结</a><time>2025-12-31</time></li><li><a href="/posts/10959/">amazfit Helio Ring</a><time>2025-11-18</time></li><li><a href="/posts/41416/">西安市待打卡美食（持续更新）</a><time>2025-09-04</time></li><li><a href="/posts/49266/">ChatGPT巧思：打造个性博客Logo</a><time>2025-08-28</time></li></ul></div>
+    <div class="ds-card ds-block">
+      <div class="ds-h">最近更新</div>
+      <ul class="ds-recent"><li><a href="/posts/25799/">把走过的地方，画成一张能筛选的地图</a><time>2026-12-07</time></li><li><a href="/posts/56549/">背屏、像素小人和三次换机</a><time>2026-10-26</time></li><li><a href="/posts/20251231/">我的2025年总结</a><time>2025-12-31</time></li><li><a href="/posts/10959/">amazfit Helio Ring</a><time>2025-11-18</time></li><li><a href="/posts/41416/">西安市待打卡美食（持续更新）</a><time>2025-09-04</time></li><li><a href="/posts/49266/">ChatGPT巧思：打造个性博客Logo</a><time>2025-08-28</time></li></ul>
+    </div>
   </div>
 </div>
 </main><footer id="footer"><div id="footer-wrap"><div id="footer_deal"><a class="deal_link" href="mailto:1347215019@qq.com" title="email"><i class="anzhiyufont anzhiyu-icon-envelope"></i></a><a class="deal_link" target="_blank" rel="noopener" href="https://weibo.com/u/7366182675" title="微博"><i class="anzhiyufont anzhiyu-icon-weibo"></i></a><img class="footer_mini_logo" title="返回顶部" alt="返回顶部" onclick="anzhiyu.scrollToDest(0, 500)" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://oss.borling.daydayupup.com/avatar/avatar.png" size="50px"/><a class="deal_link" target="_blank" rel="noopener" href="https://space.bilibili.com/293237300" title="Bilibili"><i class="anzhiyufont anzhiyu-icon-bilibili"></i></a><a class="deal_link" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/user/profile/5e2d21250000000001005b18" title="小红书"><svg class="icon" aria-hidden="true"><use xlink:href="#icon-xiaohongshu"></use></svg></a></div><div id="workboard"><img class="workSituationImg boardsign" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://oss.borling.daydayupup.com/about/work-start.svg" alt="距离月入25k也就还差一个大佬带我~" title="距离月入25k也就还差一个大佬带我~"/><div id="runtimeTextTip"></div></div><p id="ghbdages"><a class="github-badge" target="_blank" href="https://www.blogsclub.org/certificate.html?id=10000150" style="margin-inline:5px" data-title="履约证书" title="履约证书"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://www.blogsclub.org/images/red-cert.png" alt="履约证书"/></a><a class="github-badge" target="_blank" href="https://www.blogsclub.org/apply.html?inviteCode=e7be505a" style="margin-inline:5px" data-title="BlogsClub" title="BlogsClub"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://www.blogsclub.org/badge/borling.daydayupup.com" alt="BlogsClub"/></a><a class="github-badge" target="_blank" href="https://www.boyouquan.com/certificates/borling.daydayupup.com" style="margin-inline:5px" data-title="正在博友圈履约中" title="正在博友圈履约中"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://www.boyouquan.com/images/logo/performance.svg?domainName=borling.daydayupup.com" alt="正在博友圈履约中"/></a><a class="github-badge" target="_blank" href="https://github.com/" style="margin-inline:5px" data-title="本站项目由Github托管" title="本站项目由Github托管"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://npm.elemecdn.com/anzhiyu-blog@2.1.5/img/badge/Source-Github.svg" alt="本站项目由Github托管"/></a><a class="github-badge" target="_blank" href="http://creativecommons.org/licenses/by-nc-sa/4.0/" style="margin-inline:5px" data-title="本站采用知识共享署名-非商业性使用-相同方式共享4.0国际许可协议进行许可" title="本站采用知识共享署名-非商业性使用-相同方式共享4.0国际许可协议进行许可"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://npm.elemecdn.com/anzhiyu-blog@2.2.0/img/badge/Copyright-BY-NC-SA.svg" alt="本站采用知识共享署名-非商业性使用-相同方式共享4.0国际许可协议进行许可"/></a></p></div><div id="footer-bar"><div class="footer-bar-links"><div class="footer-bar-left"><div id="footer-bar-tips"><div class="copyright">&copy;2020 - 2026 By <a class="footer-bar-link" href="/" title="Borling" target="_blank">Borling</a></div></div><div id="footer-type-tips"></div></div><div class="footer-bar-right"><a class="footer-bar-link" target="_blank" rel="noopener" href="https://github.com/anzhiyu-c/hexo-theme-anzhiyu" title="主题">主题</a><a class="footer-bar-link" target="_blank" rel="noopener" href="https://icp.gov.moe/?keyword=20258801/" title="萌ICP备20258801号">萌ICP备20258801号</a></div></div></div></footer></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="sidebar-site-data site-data is-center"><a href="/archives/" title="archive"><div class="headline">文章</div><div class="length-num">33</div></a><a href="/tags/" title="tag"><div class="headline">标签</div><div class="length-num">6</div></a><a href="/categories/" title="category"><div class="headline">分类</div><div class="length-num">10</div></a></div><span class="sidebar-menu-item-title">功能</span><div class="sidebar-menu-item"><a class="darkmode_switchbutton menu-child" href="javascript:void(0);" title="显示模式"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i><span>显示模式</span></a></div><div class="back-menu-list-groups"><div class="back-menu-list-group"><div class="back-menu-list-title">首页</div><div class="back-menu-list"><a class="back-menu-item" href="/archives/" title="隧道"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://oss.borling.daydayupup.com/icon/sidebar/baimao.svg" alt="隧道"/><span class="back-menu-item-text">隧道</span></a><a class="back-menu-item" href="/categories/" title="分类"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://oss.borling.daydayupup.com/icon/sidebar/bianmu.svg" alt="分类"/><span class="back-menu-item-text">分类</span></a><a class="back-menu-item" href="/tags/" title="标签"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://oss.borling.daydayupup.com/icon/sidebar/nainiumao.svg" alt="标签"/><span class="back-menu-item-text">标签</span></a></div></div><div class="back-menu-list-group"><div class="back-menu-list-title">更多</div><div class="back-menu-list"><a class="back-menu-item" href="/link/" title="友人帐"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://oss.borling.daydayupup.com/icon/sidebar/gengduomaochong.svg" alt="友人帐"/><span class="back-menu-item-text">友人帐</span></a><a class="back-menu-item" href="/equipment/" title="装备"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://oss.borling.daydayupup.com/icon/sidebar/kedaya.svg" alt="装备"/><span class="back-menu-item-text">装备</span></a><a class="back-menu-item" href="/music/" title="音乐馆"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://oss.borling.daydayupup.com/icon/sidebar/jumao.svg" alt="音乐馆"/><span class="back-menu-item-text">音乐馆</span></a></div></div><div class="back-menu-list-group"><div class="back-menu-list-title">关于</div><div class="back-menu-list"><a class="back-menu-item" href="/about/" title="关于本人"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://oss.borling.daydayupup.com/icon/sidebar/xianluomao.svg" alt="关于本人"/><span class="back-menu-item-text">关于本人</span></a><a class="back-menu-item" href="/essay/" title="闲言碎语"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://oss.borling.daydayupup.com/icon/sidebar/chaiquan.svg" alt="闲言碎语"/><span class="back-menu-item-text">闲言碎语</span></a><a class="back-menu-item" href="javascript:toRandomPost()" title="随便逛逛"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://oss.borling.daydayupup.com/icon/sidebar/tianyuanquan.svg" alt="随便逛逛"/><span class="back-menu-item-text">随便逛逛</span></a></div></div><div class="back-menu-list-group"><div class="back-menu-list-title">项目</div><div class="back-menu-list"><a class="back-menu-item" target="_blank" rel="noopener" href="https://news.borling.vip" title="新闻"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://oss.borling.daydayupup.com/icon/sidebar/lanmao.svg" alt="新闻"/><span class="back-menu-item-text">新闻</span></a><a class="back-menu-item" target="_blank" rel="noopener" href="https://cover.borling.vip" title="封面"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://oss.borling.daydayupup.com/icon/sidebar/yang.svg" alt="封面"/><span class="back-menu-item-text">封面</span></a></div></div><div class="back-menu-list-group"><div class="back-menu-list-title">开往</div><div class="back-menu-list"><a class="back-menu-item" target="_blank" rel="noopener" href="https://www.travellings.cn/go-robots.html" title="开往"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://oss.borling.daydayupup.com/icon/sidebar/gengduomengchong.svg" alt="开往"/><span class="back-menu-item-text">开往</span></a></div></div></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 文章</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/archives/"><i class="anzhiyufont anzhiyu-icon-box-archive faa-tada" style="font-size: 0.9em;"></i><span> 隧道</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/categories/"><i class="anzhiyufont anzhiyu-icon-shapes faa-tada" style="font-size: 0.9em;"></i><span> 分类</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags faa-tada" style="font-size: 0.9em;"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 更多</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/link/"><i class="anzhiyufont anzhiyu-icon-link faa-tada" style="font-size: 0.9em;"></i><span> 友人帐</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/equipment/"><i class="anzhiyufont anzhiyu-icon-gear faa-tada" style="font-size: 0.9em;"></i><span> 装备</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/stats/"><i class="anzhiyufont anzhiyu-icon-chart-line faa-tada" style="font-size: 0.9em;"></i><span> 统计</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/music/"><i class="anzhiyufont anzhiyu-icon-music faa-tada" style="font-size: 0.9em;"></i><span> 音乐馆</span></a></li><li><a class="site-page child faa-parent animated-hover" target="_blank" rel="noopener" href="https://map.borling.vip"><i class="anzhiyufont anzhiyu-icon-paper-plane faa-tada" style="font-size: 0.9em;"></i><span> 旅行地图</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 关于</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/about/"><svg class="icon faa-tada" aria-hidden="true"><use xlink:href="#icon-me"></use></svg><span> 关于本人</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/essay/"><i class="anzhiyufont anzhiyu-icon-lightbulb faa-tada" style="font-size: 0.9em;"></i><span> 闲言碎语</span></a></li><li><a class="site-page child faa-parent animated-hover" href="javascript:toRandomPost()"><i class="anzhiyufont anzhiyu-icon-shoe-prints1 faa-tada" style="font-size: 0.9em;"></i><span> 随便逛逛</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 项目</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" target="_blank" rel="noopener" href="https://news.borling.vip"><i class="anzhiyufont anzhiyu-icon-fw-fire faa-tada" style="font-size: 0.9em;"></i><span> 新闻</span></a></li><li><a class="site-page child faa-parent animated-hover" target="_blank" rel="noopener" href="https://cover.borling.vip"><i class="anzhiyufont anzhiyu-icon-book-open faa-tada" style="font-size: 0.9em;"></i><span> 封面</span></a></li></ul></div><div class="menus_item"><a class="site-page faa-parent animated-hover" target="_blank" rel="noopener" href="https://www.travellings.cn/go-robots.html"><svg class="icon faa-tada" aria-hidden="true"><use xlink:href="#icon-train-subway"></use></svg><span> 开往</span></a></div></div><span class="sidebar-menu-item-title">标签</span><div class="card-tags"><div class="item-headline"></div><div class="card-tag-cloud"><a href="/tags/Hexo/" style="font-size: 0.88rem;">Hexo<sup>1</sup></a><a href="/tags/Tag-Plugins/" style="font-size: 0.88rem;">Tag Plugins<sup>1</sup></a><a href="/tags/%E5%B0%8F%E7%B1%B318Pro/" style="font-size: 0.88rem;">小米18Pro<sup>1</sup></a><a href="/tags/%E6%89%8B%E6%9C%BA/" style="font-size: 0.88rem;">手机<sup>1</sup></a><a href="/tags/%E8%83%8C%E5%B1%8F/" style="font-size: 0.88rem;">背屏<sup>1</sup></a><a href="/tags/%E8%AE%B0%E5%BD%95/" style="font-size: 0.88rem;">记录<sup>1</sup></a></div></div><hr/></div></div><div id="rightside"><div id="rightside-config-hide"><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="anzhiyufont anzhiyu-icon-arrows-left-right"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="anzhiyufont anzhiyu-icon-gear"></i></button><a id="switch-commentBarrage" href="javascript:anzhiyu.switchCommentBarrage();" title="开关弹幕"><i class="anzhiyufont anzhiyu-icon-danmu"></i></a><button id="go-up" type="button" title="回到顶部"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i></button></div></div><div id="nav-music"><a id="nav-music-hoverTips" onclick="anzhiyu.musicToggle()" accesskey="m">播放音乐</a><div id="console-music-bg"></div><meting-js id="8152976493" server="netease" type="playlist" mutex="true" preload="none" theme="var(--anzhiyu-main)" data-lrctype="0" order="random" volume="0.7"></meting-js></div><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="anzhiyufont anzhiyu-icon-xmark"></i></button></nav><div class="is-center" id="loading-database"><i class="anzhiyufont anzhiyu-icon-spinner anzhiyu-pulse-icon"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div id="local-search-results"></div></div></div><div id="search-mask"></div></div><div id="rightMenu"><div class="rightMenu-group rightMenu-small"><div class="rightMenu-item" id="menu-backward"><i class="anzhiyufont anzhiyu-icon-arrow-left"></i></div><div class="rightMenu-item" id="menu-forward"><i class="anzhiyufont anzhiyu-icon-arrow-right"></i></div><div class="rightMenu-item" id="menu-refresh"><i class="anzhiyufont anzhiyu-icon-arrow-rotate-right" style="font-size: 1rem;"></i></div><div class="rightMenu-item" id="menu-top"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i></div></div><div class="rightMenu-group rightMenu-line rightMenuPlugin"><div class="rightMenu-item" id="menu-copytext"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制选中文本</span></div><div class="rightMenu-item" id="menu-pastetext"><i class="anzhiyufont anzhiyu-icon-paste"></i><span>粘贴文本</span></div><a class="rightMenu-item" id="menu-commenttext"><i class="anzhiyufont anzhiyu-icon-comment-medical"></i><span>引用到评论</span></a><div class="rightMenu-item" id="menu-newwindow"><i class="anzhiyufont anzhiyu-icon-window-restore"></i><span>新窗口打开</span></div><div class="rightMenu-item" id="menu-copylink"><i class="anzhiyufont anzhiyu-icon-link"></i><span>复制链接地址</span></div><div class="rightMenu-item" id="menu-copyimg"><i class="anzhiyufont anzhiyu-icon-images"></i><span>复制此图片</span></div><div class="rightMenu-item" id="menu-downloadimg"><i class="anzhiyufont anzhiyu-icon-download"></i><span>下载此图片</span></div><div class="rightMenu-item" id="menu-newwindowimg"><i class="anzhiyufont anzhiyu-icon-window-restore"></i><span>新窗口打开图片</span></div><div class="rightMenu-item" id="menu-search"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span>站内搜索</span></div><div class="rightMenu-item" id="menu-searchBaidu"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span>百度搜索</span></div><div class="rightMenu-item" id="menu-music-toggle"><i class="anzhiyufont anzhiyu-icon-play"></i><span>播放音乐</span></div><div class="rightMenu-item" id="menu-music-back"><i class="anzhiyufont anzhiyu-icon-backward"></i><span>切换到上一首</span></div><div class="rightMenu-item" id="menu-music-forward"><i class="anzhiyufont anzhiyu-icon-forward"></i><span>切换到下一首</span></div><div class="rightMenu-item" id="menu-music-playlist" onclick="window.open(&quot;https://y.qq.com/n/ryqq/playlist/8802438608&quot;, &quot;_blank&quot;);" style="display: none;"><i class="anzhiyufont anzhiyu-icon-radio"></i><span>查看所有歌曲</span></div><div class="rightMenu-item" id="menu-music-copyMusicName"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制歌名</span></div></div><div class="rightMenu-group rightMenu-line rightMenuOther"><a class="rightMenu-item menu-link" id="menu-randomPost"><i class="anzhiyufont anzhiyu-icon-shuffle"></i><span>随便逛逛</span></a><a class="rightMenu-item menu-link" href="/categories/"><i class="anzhiyufont anzhiyu-icon-cube"></i><span>博客分类</span></a><a class="rightMenu-item menu-link" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags"></i><span>文章标签</span></a></div><div class="rightMenu-group rightMenu-line rightMenuOther"><a class="rightMenu-item" id="menu-copy" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制地址</span></a><a class="rightMenu-item" id="menu-commentBarrage" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-message"></i><span class="menu-commentBarrage-text">关闭热评</span></a><a class="rightMenu-item" id="menu-darkmode" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i><span class="menu-darkmode-text">深色模式</span></a><a class="rightMenu-item" id="menu-translate" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-language"></i><span>轉為繁體</span></a></div></div><div id="rightmenu-mask"></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.cbd.int/@fancyapps/ui@6.1.6/dist/fancybox/fancybox.umd.js"></script><script src="https://cdn.cbd.int/instant.page@5.2.0/instantpage.js" type="module"></script><script src="https://cdn.cbd.int/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script><script src="https://cdn.cbd.int/node-snackbar@0.1.16/dist/snackbar.min.js"></script><script>var meting_api = "https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r";
@@ -607,12 +732,16 @@ document.addEventListener('pjax:error', e => {
     if(!raw) return;
     var n = parseInt(raw, 10), out, w = window.innerWidth;
     if(n >= 1e8)      out = (n / 1e8).toFixed(1).replace(/\.0$/, '') + '亿';
-    else if(n >= 1e4) out = w < 768 ? (n / 1e4).toFixed(1).replace(/\.0$/, '') + '万'
-                                    : n.toLocaleString('en-US');
+    else if(n >= 1e4) out = w < 768
+                            ? (n / 1e4).toFixed(1).replace(/\.0$/, '') + '万'
+                            : n.toLocaleString('en-US');
     else              out = String(n);
     if(el.textContent !== out) el.textContent = out;
+    el.title = raw.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
-  function run(){ document.querySelectorAll('.ds-bsz').forEach(fmt); }
+  function run(){
+    document.querySelectorAll('.ds-bsz').forEach(fmt);
+  }
   window.addEventListener('load', function(){
     run();
     document.querySelectorAll('.ds-bsz').forEach(function(el){
